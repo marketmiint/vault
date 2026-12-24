@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Insurance</title>
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#121b26;--muted:#566373;--line:#e2e7ed;--soft:#e6f0fb;--brand:#0f5cad;--head:#0c2d52;--good:#17663f;--good-soft:#e1f2e8;--warn:#885600;--warn-soft:#fdf0d5;--bad:#b3261e;--bad-soft:#fbe5e3;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand)}
+button{cursor:pointer}
+h1,h2,h3{font-weight:600;margin:0}
+b,strong,th{font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 96px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:24px;line-height:1.25}
+h2{font-size:17px}
+.sub,.muted,.meta{color:var(--muted);font-size:13px;font-weight:400}
+.acts,.wr{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.pri,.btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.bad{color:var(--bad)}
+.btn.sm{padding:4px 10px;min-height:36px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tab{flex:1;max-width:140px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);padding:4px;min-height:48px;border-radius:10px}
+.tab.on{color:var(--brand);font-weight:600}
+.brand{display:none}
+@media(min-width:900px){
+ body{padding-left:232px}
+ .wrap{padding:24px 32px 48px}
+ .tabs{top:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:4px;background:var(--head);border:0;padding:20px 12px}
+ .brand{display:block;color:#fff;font-weight:600;font-size:18px;margin:0 8px 16px}
+ .tab{flex:none;max-width:none;flex-direction:row;gap:12px;font-size:15px;color:#fff;padding:8px 12px;min-height:44px}
+ .tab.on{color:#fff;background:rgba(255,255,255,.16)}
+}
+.panel,.block{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;min-width:0}
+.panel h2,.block h2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec{margin:24px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.tile .ic{margin-bottom:8px}
+.tile span.l{display:block;color:var(--muted);font-size:13px}
+.tile b{display:block;font-size:24px;overflow-wrap:anywhere}
+.tile small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.tile b{font-size:20px}}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:block;width:100%}
+.person:hover{border-color:var(--brand)}
+.person .line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{flex-direction:column;font-size:13px;line-height:1.2;text-align:center;padding:12px 4px;border-radius:14px;background:var(--surface)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi span{display:block;font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-size:20px}
+.kpi small{font-size:12px;color:var(--muted)}
+.due{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.date{text-align:center;background:var(--soft);border-radius:12px;padding:6px 0}
+.date b{display:block;font-size:20px;line-height:1.2}
+.date span{font-size:12px;color:var(--muted)}
+.what b,.amt b{display:block}
+.what span{display:block;color:var(--muted);font-size:13px}
+.amt{text-align:right}
+.amt .state{font-size:12px;color:var(--muted)}
+.due.bad .state,.due.bad .date b{color:var(--bad)}
+.due.warn .state{color:var(--warn)}
+.paid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.due{grid-template-columns:52px minmax(0,1fr) auto;gap:12px}.due .acts{grid-column:2/-1}.paid{grid-template-columns:minmax(0,1fr) auto;gap:8px}.paid .acts{grid-column:1/-1}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td small{display:block;color:var(--muted);font-size:12px}
+.tw{overflow-x:auto}
+.reg .row{cursor:pointer}
+.reg .row:hover{background:var(--soft)}
+.reg .name{border:0;background:none;padding:0;text-align:left;color:var(--brand);font-weight:600}
+@media(max-width:700px){.reg .x{display:none}.reg th,.reg td{padding:10px 4px;font-size:13px}.reg .pill{white-space:normal}}
+.pill{display:inline-block;max-width:100%;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft)}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.info{color:var(--brand)}
+.pill.gray{background:#eef0f5;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.alert{border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--warn-soft)}
+.alert.bad{background:var(--bad-soft)}
+.empty{padding:20px;text-align:center;color:var(--muted);background:var(--bg);border-radius:12px}
+.dash{border-bottom:1px dotted var(--muted);cursor:help;color:var(--muted)}
+body.hide .sens{filter:blur(6px);user-select:none}
+.bars .br{display:grid;grid-template-columns:100px 1fr auto;gap:8px;align-items:center;margin:6px 0 10px;font-size:13px}
+.bars .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--brand)}
+.cal{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;margin-bottom:10px}
+.cal>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.cal i{display:block;width:100%;max-width:28px;background:var(--brand);border-radius:3px 3px 0 0;margin:4px 0}
+.cal small{font-size:11px;white-space:nowrap;color:var(--muted)}
+.cal span{font-size:12px}
+@media(max-width:700px){.cal{grid-template-columns:repeat(6,1fr);row-gap:14px}}
+.ecard{background:var(--head);color:#fff;border-radius:18px;padding:20px;min-width:0}
+.ecard .no{font-size:22px;letter-spacing:.04em;margin:16px 0;overflow-wrap:anywhere}
+.ecard small{display:block;opacity:.8;font-size:12px}
+.ecard .two{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ecard .btn{background:#fff;color:var(--ink);border:0}
+.li{display:flex;gap:10px;padding:6px 0;align-items:flex-start}
+.li svg{margin-top:1px}
+.li.ok svg{color:var(--good)}.li.no svg{color:var(--bad)}
+.steps{display:flex;gap:4px;margin:12px 0}
+.steps button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 2px;font-size:11px;font-weight:600;min-height:36px}
+.steps button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.steps button.done{background:var(--soft);color:var(--brand)}
+details{padding:10px 0;border-top:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details ul{margin:8px 0;padding-left:18px}
+#overlay{position:fixed;inset:0;background:rgba(10,18,32,.5);display:none;z-index:50;align-items:flex-end;justify-content:center}
+#overlay.on{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:720px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+@media(min-width:760px){#overlay{align-items:center}.sheet{border-radius:20px;max-height:90vh}}
+.sheet h3{margin:0;font-size:18px}
+.sh-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.stab{border:0;background:var(--bg);border-radius:99px;padding:6px 13px;font-weight:600;font-size:13px;min-height:36px}
+.stab.on{background:var(--brand);color:#fff}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;min-height:40px}
+.f .full{grid-column:1/-1}
+@media(max-width:520px){.f{grid-template-columns:1fr}}
+input.btn{font-weight:400;cursor:text;justify-content:flex-start}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;font-size:14px;margin:0 0 12px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}
+@media(max-width:520px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.tl{border-left:3px solid var(--soft);margin-left:8px;padding-left:16px}
+.tli{position:relative;padding:2px 0 14px}
+.tli:before{content:"";position:absolute;left:-23px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--brand)}
+.tli .d{font-weight:600}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;z-index:80;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw}
+.toast button{background:none;border:0;color:#9fc8ff;font-weight:700;min-height:32px}
+@media(min-width:900px){.toast{bottom:20px}}
+#status{font-size:12px;color:var(--muted)}
+#status:not(:empty):before{content:', '}
+.sheetnote{font-size:12px;color:var(--muted);margin-top:8px}
+.ptable{margin-bottom:16px}
+@media(max-width:560px){@media screen{.rows thead{display:none}.rows,.rows tbody{display:block}.rows tr{display:flex;flex-wrap:wrap;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}.rows td{border:0;padding:0;overflow-wrap:anywhere}.rows td[data-l]:before{content:attr(data-l) ' ';color:var(--muted)}.rows td.main{flex-basis:100%;font-weight:600}.rows td.end{flex-basis:100%;padding-top:4px}}}
+.block>.due:first-child,.block>details:first-child{border-top:0;padding-top:0}
+#print{display:none}
+@media print{body{background:#fff;padding:0}.tabs,.wrap,#overlay,.toast{display:none!important}#print{display:block;padding:12px;font-size:13px}#print h2{font-size:18px;margin:12px 0 8px}#print section{break-inside:avoid}}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#gate div{max-width:340px}#gate p{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="tabs" id="tabs" aria-label="Main menu"></nav>
+<div class="wrap">
+  <div class="top">
+    <div><h1 id="title">Overview</h1><div class="sub"><span id="upd"></span><span id="status"></span></div></div>
+    <div class="acts">
+      <button class="btn" id="hideBtn" title="Blur amounts and policy numbers when someone is nearby">Hide numbers</button>
+      <button class="btn pri" id="addBtn">+ Add policy</button>
+    </div>
+  </div>
+  <main id="app"></main>
+</div>
+<div id="overlay"></div>
+<div id="gate"><div><h2>Family Insurance</h2><p id="gateMsg">Loading…</p><button class="btn pri" id="signIn" hidden>Sign in with Google</button></div></div>
+<div id="print"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script type="application/json" id="state">{"updated": "", "claims": [], "settings": {"income": null, "multiple": 10}, "policies": []}</script>
+<script>
+(function () {
+'use strict';
+var S = JSON.parse(document.getElementById('state').textContent);
+var app = document.getElementById('app'), overlay = document.getElementById('overlay');
+var artifactNS = null, assetsNS = null, dlNS = null, dirty = false, saveTimer = null, lastSnap = null, toastTimer = null;
+var TABS = [['home', 'Overview', 'home'], ['policies', 'Policies', 'shield'], ['payments', 'Payments', 'bell'], ['family', 'Family', 'users'], ['claims', 'Claims', 'sos']];
+var OLD = { receipts: 'payments', cover: 'family', docs: 'policies', emergency: 'claims' };
+var tab = 'home', person = null, patient = null;
+function route() {
+  var x = (location.hash || '#home').slice(1), i = x.indexOf('/'), t = i < 0 ? x : x.slice(0, i), n = null;
+  if (i >= 0) { try { n = decodeURIComponent(x.slice(i + 1)); } catch (e) { n = null; } }
+  t = OLD[t] || t; tab = TABS.some(function (a) { return a[0] === t; }) ? t : 'home'; person = tab === 'family' ? n : null;
+}
+route();
+function go(t, n) { tab = t; person = n || null; location.hash = t + (n ? '/' + encodeURIComponent(n) : ''); render(); window.scrollTo(0, 0); }
+var ICONS = {
+  home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>', card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>', file: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 7M17 14c3 0 4 3 4 6"/>',
+  sos: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>', check: '<path d="M5 12l5 5 9-10"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+function ic(n) { var s = document.createElement('span'); s.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; return s.firstChild; }
+
+/* ---------- helpers ---------- */
+function h(tag, props) {
+  var e = document.createElement(tag); props = props || {};
+  Object.keys(props).forEach(function (k) {
+    var v = props[k];
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
+  });
+  function add(c) { if (c === null || c === undefined || c === false) return; if (Array.isArray(c)) { c.forEach(add); return; } e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+  for (var i = 2; i < arguments.length; i++) add(arguments[i]);
+  return e;
+}
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+function pd(s) { if (!s) return null; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+var TODAY = new Date(); TODAY = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+function days(s) { var d = pd(s); return d ? Math.round((d - TODAY) / 86400000) : null; }
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fd(s) { var d = pd(s); return d ? d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() : ''; }
+function rs(n) { return (n === null || n === undefined || n === '' || isNaN(n)) ? '' : '₹' + Number(n).toLocaleString('en-IN'); }
+function sh(n) { n = Number(n) || 0; if (n >= 1e7) return '₹' + (n / 1e7).toFixed(n % 1e7 ? 2 : 0).replace(/\.?0+$/, '') + ' Cr'; if (n >= 1e5) return '₹' + (n / 1e5).toFixed(2).replace(/\.?0+$/, '') + ' L'; if (n >= 1e3) return '₹' + (n / 1e3).toFixed(1).replace(/\.0$/, '') + ' K'; return '₹' + n; }
+function dash(why) { return h('span', { class: 'dash', title: why, tabindex: '0' }, '–'); }
+function sens(txt) { return h('span', { class: 'sens' }, txt); }
+function val(v, why) { return (v === null || v === undefined || v === '') ? dash(why) : document.createTextNode(String(v)); }
+function uid(p) { return p + Math.random().toString(36).slice(2, 9); }
+function pol(id) { return S.policies.filter(function (p) { return p.id === id; })[0]; }
+function isHealth(p) { return p.type === 'Health'; }
+function active(p) { return p.status === 'Active'; }
+function periods(p) { return { Monthly: 12, Quarterly: 4, 'Half-yearly': 2, Yearly: 1 }[p.frequency] || 0; }
+function yearly(p) {
+  if (!p.premium) return 0;
+  var k = periods(p); if (k) return p.premium * k;
+  var a = pd(p.start), b = pd(p.end);
+  if (a && b) { var y = Math.max(1, Math.round((b - a) / 31557600000)); return Math.round(p.premium / y); }
+  return p.premium;
+}
+function people(p) { var a = (p.members && p.members.length) ? p.members.slice() : []; if (p.holder && a.indexOf(p.holder) < 0) a.unshift(p.holder); return a; }
+function allPeople() { var a = []; S.policies.forEach(function (p) { people(p).forEach(function (m) { if (m && a.indexOf(m) < 0) a.push(m); }); }); return a; }
+function fyOf(dateStr) { var d = pd(dateStr); if (!d) return ''; var y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return y + '-' + String(y + 1).slice(2); }
+var CUR_FY = fyOf(iso(TODAY));
+function addPeriod(dateStr, p) {
+  var d = pd(dateStr); if (!d) return dateStr;
+  var m = { Yearly: 12, 'Half-yearly': 6, Quarterly: 3, Monthly: 1 }[p.frequency]; if (!m) return dateStr;
+  var n = new Date(d.getFullYear(), d.getMonth() + m, d.getDate()); if (n.getDate() !== d.getDate()) n = new Date(d.getFullYear(), d.getMonth() + m + 1, 0);
+  return iso(n);
+}
+function tail(no) { no = String(no || ''); return no ? '•••• ' + no.slice(-4) : ''; }
+
+/* ---------- attention items ---------- */
+function needs(p) {
+  var a = [];
+  if (!p.nominee) a.push('Nominee not recorded');
+  if (!p.docs || !p.docs.length) a.push('No policy document uploaded');
+  if (!p.nextDue && active(p)) a.push('Next due date missing');
+  if (!p.sumAssured && !isHealth(p)) a.push('Sum assured missing');
+  var st = (p.features && p.features['Still needed']) || [];
+  st.forEach(function (x) { a.push('Still needed: ' + x); });
+  return a;
+}
+
+/* ---------- save ---------- */
+function setStatus(t, bad) { var s = document.getElementById('status'); s.textContent = t; s.style.color = bad ? '#c0262c' : ''; }
+function snapshot() { lastSnap = JSON.stringify(S); }
+var docRef = null, saveNo = 0;
+function changed() { S.updated = iso(TODAY); publish(); render(); }
+function publish() {
+  if (!docRef) { setStatus('Not signed in: change not saved', true); return; }
+  var n = ++saveNo; dirty = true; setStatus('Saving…');
+  docRef.set({ json: JSON.stringify(S), t: firebase.firestore.FieldValue.serverTimestamp() }).then(function () { if (n === saveNo) { dirty = false; setStatus('Saved to your account'); } }, function (e) { setStatus('Not saved (' + (e.code || 'error') + '). Press Backup now.', true); });
+}
+window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+function toast(msg, undo) {
+  var old = document.querySelector('.toast'); if (old) old.remove(); clearTimeout(toastTimer);
+  var t = h('div', { class: 'toast' }, h('span', { text: msg }));
+  if (undo) t.appendChild(h('button', { text: 'Undo', onclick: function () { S = JSON.parse(undo); t.remove(); changed(); } }));
+  document.body.appendChild(t); toastTimer = setTimeout(function () { t.remove(); }, 8000);
+}
+function commit(msg, fn) { var before = JSON.stringify(S); fn(); changed(); if (msg) toast(msg, before); }
+
+/* ---------- account and sync ---------- */
+function isLink(x) { return /^https:\/\//i.test(x || ''); }
+firebase.initializeApp({ apiKey: 'AIzaSyA7M5k7z3YuUrFB4CDp2oIRP13Bf-e5zPI', authDomain: 'market-mint-7676e.firebaseapp.com', projectId: 'market-mint-7676e', appId: '1:98647799731:web:8b39843860b1db46763dc6' }, 'insurance');
+var fbApp = firebase.app('insurance'), auth = fbApp.auth(), stopSync = null;
+function gate(msg, button) { document.getElementById('gate').style.display = msg ? 'flex' : 'none'; document.getElementById('gateMsg').textContent = msg || ''; document.getElementById('signIn').hidden = !button; }
+document.getElementById('signIn').onclick = function () {
+  var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+  auth.signInWithPopup(p).catch(function (e) { gate('Could not sign in (' + (e.code || 'error') + '). Try again.', true); });
+};
+auth.onAuthStateChanged(function (u) {
+  if (stopSync) { stopSync(); stopSync = null; }
+  docRef = null;
+  if (!u) { gate('Sign in to see your policies.', true); return; }
+  gate('Loading your data…');
+  var ref = fbApp.firestore().doc('users/' + u.uid + '/insurance/main'), first = true;
+  stopSync = ref.onSnapshot({ includeMetadataChanges: true }, function (snap) {
+    // wait for the server before allowing edits, so an empty page never overwrites saved data
+    if (first && snap.metadata.fromCache) return;
+    if (snap.metadata.hasPendingWrites) return;
+    var next = null;
+    if (snap.exists) { try { next = JSON.parse(snap.data().json); } catch (e) { } if (!next || !Array.isArray(next.policies)) { gate('Your saved data could not be read. Nothing was changed.'); return; } }
+    docRef = ref;
+    if (first) { first = false; if (next) S = next; gate(''); render(); setStatus(next ? 'Synced with your account' : 'Signed in as ' + u.email + '. No data yet: press Restore and choose your starting file.'); return; }
+    if (next && JSON.stringify(next) !== JSON.stringify(S)) { S = next; closeSheet(); render(); toast('Updated from another device'); }
+  }, function (e) { gate('Could not load (' + (e.code || 'error') + '). Check your internet and reload.'); });
+});
+// files live in Google Drive: the dashboard keeps only the link
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="/_blob/"]'); if (!a) return;
+  e.preventDefault(); var id = a.getAttribute('href').slice(7);
+  if (isLink(id)) { window.open(id, '_blank', 'noopener'); return; }
+  var link = window.prompt('This file is not linked yet. Upload it to Google Drive, then paste its link here:');
+  if (link === null) return;
+  if (!isLink(link.trim())) { toast('That is not a link. It should start with https://'); return; }
+  commit('File linked', function () { S.policies.forEach(function (p) { (p.docs || []).forEach(function (d) { if (d.id === id) d.id = link.trim(); }); (p.receipts || []).forEach(function (r) { if (r.fileId === id) r.fileId = link.trim(); }); }); });
+  closeSheet();
+}, true);
+function backup() {
+  saveFile('insurance-backup-' + iso(new Date()) + '.json', new Blob([JSON.stringify({ app: 'family-insurance', state: S, files: {} })], { type: 'application/json' }));
+  toast('Backup downloaded. Keep it somewhere safe.');
+}
+function restore(file) {
+  var r = new FileReader();
+  r.onload = function () {
+    var x = null; try { x = JSON.parse(r.result); } catch (e) { }
+    if (!x || x.app !== 'family-insurance' || !x.state || !Array.isArray(x.state.policies)) { toast('That is not an insurance backup file. Nothing was changed.'); return; }
+    if (S.policies.length && !window.confirm('Replace everything here with this backup?')) return;
+    S = x.state; publish(); render(); toast('Backup restored');
+  };
+  r.readAsText(file);
+}
+(function () {
+  var acts = document.querySelector('.acts'), add = document.getElementById('addBtn');
+  var pick = h('input', { type: 'file', accept: '.json,application/json', id: 'restorePick' }); pick.style.display = 'none';
+  pick.onchange = function () { if (pick.files[0]) restore(pick.files[0]); pick.value = ''; };
+  acts.insertBefore(h('button', { class: 'btn', text: 'Backup', title: 'Download a copy of all your data', onclick: backup }), add);
+  acts.insertBefore(h('button', { class: 'btn', text: 'Restore', title: 'Load a backup file', onclick: function () { pick.click(); } }), add);
+  acts.appendChild(h('button', { class: 'btn', text: 'Sign out', onclick: function () { auth.signOut().then(function () { location.reload(); }); } }));
+  acts.appendChild(pick);
+})();
+function saveFile(name, blob) {
+  if (!dlNS) { var a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.appendChild(a); a.click(); a.remove(); return; }
+  dlNS.save({ filename: name, data: blob }).catch(function () { toast('Could not download'); });
+}
+
+/* ---------- modal ---------- */
+function openSheet(build) {
+  clear(overlay); var box = h('div', { class: 'sheet' }); overlay.appendChild(box); overlay.className = 'on';
+  overlay.onclick = function (e) { if (e.target === overlay) closeSheet(); };
+  build(box); return box;
+}
+function closeSheet() { overlay.className = ''; clear(overlay); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------- forms ---------- */
+function field(label, type, value, opts) {
+  opts = opts || {}; var inp;
+  if (type === 'select') { inp = h('select'); opts.options.forEach(function (o) { var op = h('option', { value: o, text: o }); if (o === value) op.selected = true; inp.appendChild(op); }); }
+  else if (type === 'textarea') { inp = h('textarea', { rows: '3' }); inp.value = value || ''; }
+  else { inp = h('input', { type: type, inputmode: type === 'number' ? 'numeric' : null, placeholder: opts.ph || null }); inp.value = value === null || value === undefined ? '' : value; }
+  var w = h('div', { class: opts.full ? 'full' : '' }, h('label', { text: label }), inp);
+  return { node: w, inp: inp, get: function () { var v = inp.value.trim(); return type === 'number' ? (v === '' ? null : Number(v.replace(/,/g, ''))) : v; } };
+}
+
+/* ---------- views ---------- */
+function render() {
+  document.getElementById('upd').textContent = 'Updated ' + fd(S.updated);
+  var tb = clear(document.getElementById('tabs'));
+  tb.appendChild(h('div', { class: 'brand', text: 'Family Insurance' }));
+  TABS.forEach(function (t) { tb.appendChild(h('button', { class: 'tab' + (t[0] === tab ? ' on' : ''), 'aria-current': t[0] === tab ? 'page' : null, onclick: function () { go(t[0]); } }, ic(t[2]), h('span', { text: t[1] }))); });
+  if (person && allPeople().indexOf(person) < 0) person = null;
+  document.getElementById('title').textContent = person || TABS.filter(function (t) { return t[0] === tab; })[0][1];
+  clear(app);
+  ({ home: vHome, policies: vPolicies, payments: vPayments, family: vFamily, claims: vClaims })[tab]();
+}
+
+function dueList() {
+  var out = [];
+  S.policies.forEach(function (p) { if (active(p) && p.nextDue) out.push({ p: p, d: days(p.nextDue) }); });
+  out.sort(function (a, b) { return a.d - b.d; }); return out;
+}
+function duePill(p) {
+  var d = days(p.nextDue); if (d === null) return h('span', { class: 'pill gray', title: 'No due date saved. Open the policy and tap Edit to add it.' }, 'No due date');
+  if (d < 0) return h('span', { class: 'pill bad', text: Math.abs(d) + (Math.abs(d) === 1 ? ' day overdue' : ' days overdue'), title: Math.abs(d) > 60 ? 'This date is old. If you already paid, tap Mark paid to move it forward, or Edit to fix it.' : null });
+  if (d === 0) return h('span', { class: 'pill bad', text: 'Due today' });
+  if (d <= 30) return h('span', { class: 'pill warn', text: 'Due in ' + d + ' days' });
+  return h('span', { class: 'pill info', text: fd(p.nextDue) });
+}
+function walletCard(p) {
+  var n = needs(p).length;
+  var c = h('button', { class: 'wc', onclick: function () { openPolicy(p.id); } },
+    h('div', null, h('div', { class: 't', text: p.type + ' · ' + (p.category || p.insurer || '') }), h('div', { class: 'n', text: p.name }), h('div', { class: 'm' }, document.createTextNode(people(p).join(', ') + ' · '), sens(tail(p.policyNo) || 'No policy number'))),
+    h('div', { class: 'row' }, h('div', null, h('div', { class: 'm', text: 'Cover' }), h('div', { class: 'big' }, p.sumAssured ? sens(sh(p.sumAssured)) : dash('Sum assured is not on file yet. Open the policy and tap Edit to add it.'))),
+      h('div', { style: 'text-align:right' }, h('div', { class: 'm' }, document.createTextNode(p.frequency === 'Single' ? 'One-time' : (p.frequency || 'Premium'))), h('div', { class: 'big' }, sens(rs(p.premium) || '–')))),
+    h('div', { class: 'row', style: 'margin-top:8px' }, h('span', { class: 'tag', text: p.status }), (function () { var d = days(p.nextDue); return h('span', { class: 'tag', text: d === null ? 'No due date' : d < 0 ? 'Overdue' : 'Due ' + fd(p.nextDue) }); })(), n ? h('span', { class: 'tag', title: needs(p).join('\n'), text: n + ' to fix' }) : null));
+  return c;
+}
+
+/* ---------- shared pieces ---------- */
+var SHORT = { Health: 'Health', Term: 'Term life', LIC: 'LIC', 'Investment plan': 'Investment' };
+function first(n) { return String(n || '').split(' ')[0]; }
+function who(p) { return people(p).map(first).join(', '); }
+function facts() {
+  var f = { cover: 0, outgo: 0, fy: 0, act: S.policies.filter(active), life: 0, health: 0 };
+  S.policies.forEach(function (p) {
+    if (active(p)) { var c = Number(p.sumAssured) || 0; f.cover += c; if (isHealth(p)) f.health += c; else f.life += c; f.outgo += yearly(p); }
+    (p.receipts || []).forEach(function (r) { if (fyOf(r.date) === CUR_FY) f.fy += Number(r.amount) || 0; });
+  });
+  return f;
+}
+function money(n) { return sens(sh(n)); }
+function when(d) {
+  if (d < 0) return { c: 'bad', t: -d + (d === -1 ? ' day overdue' : ' days overdue') };
+  if (d === 0) return { c: 'bad', t: 'Due today' };
+  if (d <= 30) return { c: 'warn', t: 'In ' + d + (d === 1 ? ' day' : ' days') };
+  return { c: '', t: 'In ' + d + ' days' };
+}
+function head(title, extra) { return h('h2', null, document.createTextNode(title), extra || null); }
+function sum(l) { return l.reduce(function (a, p) { return a + (Number(p.sumAssured) || 0); }, 0); }
+function mine(n) { return S.policies.filter(function (p) { return people(p).indexOf(n) >= 0; }); }
+function about(n) {
+  var m = mine(n), a = m.filter(active), life = a.filter(function (p) { return !isHealth(p) && p.holder === n; }), health = a.filter(isHealth), own = a.filter(function (p) { return p.holder === n; });
+  return { m: m, life: life, health: health, year: own.reduce(function (t, p) { return t + yearly(p); }, 0),
+    due: dueList().filter(function (x) { return x.d <= 30 && x.p.holder === n; }),
+    missing: m.filter(function (p) { return needs(p).length; }) };
+}
+function cover(list, none) {
+  if (!list.length) return h('span', { class: 'dash', title: none, tabindex: '0', text: 'None' });
+  var t = sum(list); return t ? money(t) : h('span', { class: 'dash', title: 'There is a policy, but its cover amount is not saved. Open the policy, tap Edit and add it.', tabindex: '0', text: 'Not saved' });
+}
+function total(l) { return l.reduce(function (t, x) { return t + (Number(x.p.premium) || 0); }, 0); }
+function tile(label, value, note, icon) { return h('div', { class: 'tile' }, icon ? h('span', { class: 'ic' }, ic(icon)) : null, h('span', { class: 'l', text: label }), h('b', null, value), note ? h('small', { text: note }) : null); }
+function section(title, extra) { return h('div', { class: 'sec' }, h('h2', { text: title }), extra || null); }
+function duePill_(p) { return p.nextDue && active(p) ? duePill(p) : null; }
+function upcoming() {
+  var list = dueList().filter(function (x) { return x.d <= 365; }), box = h('section', { class: 'block' });
+  box.appendChild(head('Premiums to pay', h('span', { class: 'meta', text: list.length + ' due' })));
+  list.forEach(function (x) {
+    var p = x.p, w = when(x.d), d = pd(p.nextDue);
+    box.appendChild(h('div', { class: 'due ' + w.c },
+      h('div', { class: 'date' }, h('b', { text: String(d.getDate()) }), h('span', { text: MON[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2) })),
+      h('div', { class: 'what' }, h('b', { text: p.name }), h('span', { text: who(p) + ', ' + (p.dueLabel || 'premium').toLowerCase() })),
+      h('div', { class: 'amt' }, h('b', null, sens(rs(p.premium) || '–')), h('span', { class: 'state', text: w.t })),
+      h('div', { class: 'acts' }, h('button', { class: 'btn sm pri', text: 'Mark paid', onclick: function () { markPaid(p.id); } }), h('button', { class: 'btn sm', text: 'Open', onclick: function () { openPolicy(p.id); } }))));
+  });
+  if (!list.length) box.appendChild(h('div', { class: 'empty', text: 'Nothing to pay in the next 12 months.' }));
+  var later = dueList().filter(function (x) { return x.d > 365; }), nod = S.policies.filter(function (p) { return active(p) && !p.nextDue; });
+  if (later.length) box.appendChild(h('details', null, h('summary', { text: 'Later than 12 months (' + later.length + ')' }), h('ul', null, later.map(function (x) { return h('li', { text: x.p.name + ', ' + fd(x.p.nextDue) }); }))));
+  if (nod.length) box.appendChild(h('details', null, h('summary', { text: 'No due date saved (' + nod.length + ')' }), h('ul', null, nod.map(function (p) { return h('li', null, h('a', { href: '#', text: p.name, onclick: function (e) { e.preventDefault(); openPolicy(p.id); } })); }))));
+  return box;
+}
+function recent() {
+  var l = allReceipts().filter(function (x) { return x.r.prevDue !== undefined; }).slice(0, 5);
+  if (!l.length) return document.createDocumentFragment();
+  return h('section', { class: 'block' }, head('Recently marked paid'), l.map(function (x) {
+    return h('div', { class: 'paid' },
+      h('div', { class: 'what' }, h('b', { text: x.p.name }), h('span', { text: 'Paid on ' + fd(x.r.date) + (x.p.nextDue ? ', next due ' + fd(x.p.nextDue) : '') })),
+      h('div', { class: 'amt' }, h('b', null, sens(rs(x.r.amount)))),
+      h('div', { class: 'acts' }, h('button', { class: 'btn sm', text: 'Edit date', onclick: function () { receiptForm(x); } }), canUndo(x.p, x.r) ? h('button', { class: 'btn sm', text: 'Undo', onclick: function () { undoPaid(x.p, x.r); } }) : null));
+  }));
+}
+function calendar() {
+  var mon = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  S.policies.filter(active).forEach(function (p) {
+    var d = pd(p.nextDue); if (!d || !p.premium) return;
+    var per = periods(p), step = per ? 12 / per : 0;
+    if (!step) { if (days(p.nextDue) >= 0 && days(p.nextDue) <= 365) mon[d.getMonth()] += Number(p.premium); }
+    else for (var m = d.getMonth() % step; m < 12; m += step) mon[m] += Number(p.premium);
+  });
+  var mx = Math.max.apply(null, mon.concat([1]));
+  return h('section', { class: 'block' }, head('Premium calendar', h('span', { class: 'meta', text: 'Which months are heavy' })),
+    h('div', { class: 'cal' }, mon.map(function (v, i) {
+      return h('div', { title: MON[i] + (v ? '' : ': nothing due') }, h('small', null, v ? money(v) : ''), h('i', { style: 'height:' + Math.round(v / mx * 80) + 'px' }), h('span', { text: MON[i] }));
+    })),
+    h('small', { class: 'meta', text: 'Based on each policy’s next due date and how often it is paid. Policies with no due date are left out.' }));
+}
+function table(list) {
+  var tb = h('tbody');
+  list.forEach(function (p) {
+    var n = needs(p).length;
+    tb.appendChild(h('tr', { class: 'row', onclick: function () { openPolicy(p.id); } },
+      h('td', null, h('button', { class: 'name', text: p.name }), h('small', { text: (SHORT[p.type] || p.type) + (active(p) ? '' : ', ' + p.status) + (n ? ', ' + n + ' to fill in' : '') })),
+      h('td', { class: 'x', text: who(p) }),
+      h('td', null, p.sumAssured ? money(p.sumAssured) : dash('Sum assured is not on file yet. Open the policy and tap Edit to add it.')),
+      h('td', { class: 'x' }, p.premium ? sens(rs(p.premium)) : dash('Premium is not on file. Open the policy and tap Edit to add it.'), h('small', { text: p.frequency === 'Single' ? 'one-time' : String(p.frequency || '').toLowerCase() })),
+      h('td', null, p.nextDue ? h('span', { class: 'pill ' + (!active(p) ? 'gray' : days(p.nextDue) < 0 ? 'bad' : days(p.nextDue) <= 30 ? 'warn' : 'info'), text: fd(p.nextDue) }) : dash('No due date saved. Open the policy and tap Edit to add it.'))));
+  });
+  return h('div', { class: 'tw' }, h('table', { class: 'reg' }, h('thead', null, h('tr', null, h('th', { text: 'Policy' }), h('th', { class: 'x', text: 'Who' }), h('th', { text: 'Cover' }), h('th', { class: 'x', text: 'Premium' }), h('th', { text: 'Next due' }))), tb));
+}
+function people_() {
+  return h('div', { class: 'grid' }, allPeople().map(function (n) {
+    var s = about(n), d = total(s.due), miss = s.missing.reduce(function (t, p) { return t + needs(p).length; }, 0);
+    return h('button', { class: 'person', onclick: function () { go('family', n); } },
+      h('b', { text: n }), h('div', { class: 'sub', text: s.m.length + (s.m.length === 1 ? ' policy' : ' policies') }),
+      h('div', { class: 'line' }, h('span', null, 'Life ', cover(s.life, 'No life policy in this person’s own name.')), h('span', null, 'Health ', cover(s.health, 'No health policy saved for this person.'))),
+      h('div', { class: 'chips' }, h('span', { class: 'pill ' + (s.due.length ? 'warn' : 'good') }, s.due.length ? [sens(rs(d)), ' to pay'] : 'Nothing due now'), miss ? h('span', { class: 'pill gray', text: miss + (miss === 1 ? ' detail' : ' details') + ' missing' }) : null));
+  }));
+}
+
+/* ---------- overview ---------- */
+function vHome() {
+  if (!S.policies.length) { app.appendChild(h('div', { class: 'empty', text: 'No policies yet. Tap “+ Add policy” to add the first one.' })); return; }
+  var f = facts(), due = dueList().filter(function (x) { return x.d <= 30; }), late = due.filter(function (x) { return x.d < 0; }).length;
+  app.appendChild(h('div', { class: 'tiles' },
+    tile('Life cover', money(f.life), 'Life and savings policies', 'shield'),
+    tile('Health cover', money(f.health), 'Health policies', 'heart'),
+    tile('Premium a year', money(f.outgo), 'One-time premiums spread out', 'card'),
+    tile('Due now', sens(rs(total(due)) || '₹0'), due.length ? due.length + ' premiums' + (late ? ', ' + late + ' overdue' : '') : 'Next 30 days', 'bell')));
+  app.appendChild(section('Family members'));
+  app.appendChild(people_());
+  app.appendChild(section('Quick services'));
+  app.appendChild(h('div', { class: 'quick' }, [['payments', 'Pay premium', 'card'], ['policies', 'Policy details', 'file'], ['claims', 'Claim help', 'sos'], ['family', 'Who is covered', 'users']].map(function (q) { return h('button', { class: 'btn', onclick: function () { go(q[0]); } }, ic(q[2]), h('span', { text: q[1] })); })));
+  app.appendChild(section('Action needed'));
+  var box = h('section', { class: 'block' });
+  due.forEach(function (x) { box.appendChild(dueRow(x)); });
+  if (!due.length) box.appendChild(h('div', { class: 'empty', text: 'Nothing is due in the next 30 days.' }));
+  app.appendChild(box);
+}
+function dueRow(x) {
+  var p = x.p, w = when(x.d), d = pd(p.nextDue);
+  return h('div', { class: 'due ' + w.c },
+    h('div', { class: 'date' }, h('b', { text: String(d.getDate()) }), h('span', { text: MON[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2) })),
+    h('div', { class: 'what' }, h('b', { text: p.name }), h('span', { text: who(p) + ', ' + (p.dueLabel || 'premium').toLowerCase() })),
+    h('div', { class: 'amt' }, h('b', null, sens(rs(p.premium) || '–')), h('span', { class: 'state', text: w.t })),
+    h('div', { class: 'acts' }, h('button', { class: 'btn sm pri', text: 'Mark paid', onclick: function () { markPaid(p.id); } }), h('button', { class: 'btn sm', text: 'Open', onclick: function () { openPolicy(p.id); } })));
+}
+
+/* ---------- policies ---------- */
+var pFilter = '', pQuery = '';
+function vPolicies() {
+  var sel = h('select', { class: 'btn', 'aria-label': 'Show policies of' }, h('option', { value: '', text: 'Everyone' }));
+  allPeople().forEach(function (m) { sel.appendChild(h('option', { value: m, text: m })); });
+  sel.value = pFilter;
+  var q = h('input', { class: 'btn', placeholder: 'Search policy, insurer, number…', 'aria-label': 'Search policies', style: 'flex:1;min-width:200px' }); q.value = pQuery;
+  app.appendChild(h('div', { class: 'acts', style: 'margin-bottom:12px' }, sel, q));
+  var box = h('section', { class: 'block' }); app.appendChild(box);
+  function draw() {
+    pFilter = sel.value; pQuery = q.value;
+    var t = pQuery.toLowerCase(), list = S.policies.filter(function (p) {
+      if (pFilter && people(p).indexOf(pFilter) < 0) return false;
+      return !t || (p.name + ' ' + p.insurer + ' ' + p.policyNo + ' ' + p.type).toLowerCase().indexOf(t) >= 0;
+    });
+    clear(box);
+    if (!list.length) box.appendChild(h('div', { class: 'empty', text: S.policies.length ? 'No policy matches. Clear the search or pick Everyone.' : 'No policies yet. Tap “+ Add policy”.' }));
+    else { box.appendChild(h('div', { class: 'sub', text: list.length + (list.length === 1 ? ' policy' : ' policies') + '. Tap one to see what it covers and its documents.' })); box.appendChild(table(list)); }
+  }
+  sel.onchange = draw; q.oninput = draw; draw();
+}
+
+/* ---------- payments ---------- */
+function vPayments() {
+  app.appendChild(upcoming());
+  app.appendChild(h('section', { class: 'block' }, head('Reminders on your phone'),
+    h('div', { class: 'sub', style: 'margin-bottom:10px', text: 'Puts every due date of the next 12 months in your phone calendar, with an alert 7 days before and on the day. Download it, open the zip file, then tap the calendar file inside. Do it again after you change a date.' }),
+    h('button', { class: 'btn pri', text: 'Download calendar reminders', onclick: saveReminders })));
+  app.appendChild(calendar());
+  app.appendChild(recent());
+  vReceipts();
+}
+
+/* ---------- calendar reminders ---------- */
+function reminders() {
+  var out = [], limit = new Date(TODAY.getFullYear() + 1, TODAY.getMonth(), TODAY.getDate());
+  S.policies.forEach(function (p) {
+    if (!active(p) || !p.nextDue) return;
+    var d = p.nextDue, n = 0;
+    if (days(d) < 0) out.push({ p: p, date: iso(TODAY), id: d, late: d });
+    while (periods(p) && days(d) < 0 && n < 400) { d = addPeriod(d, p); n++; }
+    n = 0;
+    while (days(d) >= 0 && pd(d) <= limit && n < 13) { out.push({ p: p, date: d, id: d }); if (!periods(p)) break; d = addPeriod(d, p); n++; if (p.end && d >= p.end) break; }
+  });
+  return out;
+}
+function icsText() {
+  function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/[;,]/g, '\\$&').replace(/\n/g, '\\n'); }
+  function day(s) { return s.replace(/-/g, ''); }
+  function nextDay(s) { var d = pd(s); return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)); }
+  var stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Family Insurance//EN', 'CALSCALE:GREGORIAN'];
+  reminders().forEach(function (e) {
+    var title = (e.late ? 'Check overdue premium: ' : 'Pay premium: ') + e.p.name + ' (' + first(e.p.holder) + ')';
+    L.push('BEGIN:VEVENT', 'UID:' + e.p.id + '-' + day(e.id) + '@family-insurance', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + day(e.date), 'DTEND;VALUE=DATE:' + day(nextDay(e.date)), 'SUMMARY:' + esc(title),
+      'DESCRIPTION:' + esc((e.p.premium ? 'Amount ₹' + Number(e.p.premium).toLocaleString('en-IN') + '. ' : '') + (e.late ? 'It was due on ' + fd(e.late) + '.' : 'Due on ' + fd(e.date) + '.')),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'TRIGGER:-P6DT15H', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n') + '\r\n';
+}
+/* a zip with one stored file: the online page may not save .ics files directly */
+function zip(name, text) {
+  var enc = new TextEncoder(), data = enc.encode(text), nm = enc.encode(name), c = -1, i, k;
+  for (i = 0; i < data.length; i++) { c ^= data[i]; for (k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1)); }
+  c = (c ^ -1) >>> 0;
+  var date = ((TODAY.getFullYear() - 1980) << 9) | ((TODAY.getMonth() + 1) << 5) | TODAY.getDate();
+  function rec(fields, extra) { var size = fields.reduce(function (a, f) { return a + f[0]; }, 0), b = new Uint8Array(size + (extra ? extra.length : 0)), v = new DataView(b.buffer), o = 0; fields.forEach(function (f) { if (f[0] === 2) v.setUint16(o, f[1], true); else v.setUint32(o, f[1], true); o += f[0]; }); if (extra) b.set(extra, size); return b; }
+  var local = rec([[4, 0x04034b50], [2, 20], [2, 0], [2, 0], [2, 0], [2, date], [4, c], [4, data.length], [4, data.length], [2, nm.length], [2, 0]], nm);
+  var central = rec([[4, 0x02014b50], [2, 20], [2, 20], [2, 0], [2, 0], [2, 0], [2, date], [4, c], [4, data.length], [4, data.length], [2, nm.length], [2, 0], [2, 0], [2, 0], [2, 0], [4, 0], [4, 0]], nm);
+  var end = rec([[4, 0x06054b50], [2, 0], [2, 0], [2, 1], [2, 1], [4, central.length], [4, local.length + data.length], [2, 0]]);
+  return new Blob([local, data, central, end], { type: 'application/zip' });
+}
+function saveReminders() {
+  if (!reminders().length) { toast('No due dates to add. Open a policy and add its next due date.'); return; }
+  saveFile('premium-reminders.zip', zip('premium-reminders.ics', icsText()));
+}
+
+/* ---------- family ---------- */
+function vFamily() {
+  if (person) { vMember(person); return; }
+  if (!S.policies.length) { app.appendChild(h('div', { class: 'empty', text: 'Add a policy to see your family here.' })); return; }
+  app.appendChild(h('div', { class: 'sub', style: 'margin-bottom:12px', text: 'Tap a person to see only their policies.' }));
+  app.appendChild(people_());
+  app.appendChild(section('Cover check'));
+  vCover();
+}
+function vMember(n) {
+  var s = about(n), health = mine(n).filter(isHealth), due = s.due;
+  app.appendChild(h('div', { class: 'acts', style: 'margin-bottom:12px' }, h('button', { class: 'btn', text: 'Back to family', onclick: function () { go('family'); } }), h('button', { class: 'btn pri', text: 'Emergency card', onclick: function () { cardSheet(n); } })));
+  app.appendChild(h('div', { class: 'wr', style: 'margin-bottom:12px' }, allPeople().map(function (m) { return h('button', { class: 'btn sm' + (m === n ? ' on' : ''), text: first(m), onclick: function () { go('family', m); } }); })));
+  app.appendChild(h('div', { class: 'tiles' },
+    tile('Life and savings cover', cover(s.life, 'No life policy in this person’s own name.')),
+    tile('Health cover', cover(s.health, 'No health policy saved for this person.')),
+    tile('Premium a year', s.year ? money(s.year) : h('span', { class: 'dash', title: 'This person is not the holder of any active policy with a premium.', tabindex: '0', text: 'None' })),
+    tile('Due now', due.length ? sens(rs(total(due))) : 'Nothing')));
+  if (due.length) { app.appendChild(section('To pay')); var d = h('section', { class: 'block' }); due.forEach(function (x) { d.appendChild(dueRow(x)); }); app.appendChild(d); }
+  app.appendChild(section('Policies (' + s.m.length + ')'));
+  app.appendChild(h('section', { class: 'block' }, table(s.m)));
+  app.appendChild(section('Missing details'));
+  var box = h('section', { class: 'block' });
+  s.missing.forEach(function (p) { box.appendChild(h('details', null, h('summary', { text: p.name + ' (' + needs(p).length + ')' }), h('ul', null, needs(p).map(function (x) { return h('li', { text: x }); })), h('div', { class: 'acts' }, h('button', { class: 'btn sm', text: 'Fill in', onclick: function () { policyForm(p); } }), h('button', { class: 'btn sm', text: 'Add a file', onclick: function () { addDoc(p); } })))); });
+  if (!s.missing.length) box.appendChild(h('div', { class: 'empty', text: 'Everything is filled in.' }));
+  app.appendChild(box);
+  app.appendChild(section('Health card'));
+  app.appendChild(h('div', { class: 'grid' }, health.length ? health.map(ecard) : h('div', { class: 'panel' }, h('b', { text: 'No health policy saved for ' + first(n) }))));
+  var end = s.m.filter(function (p) { return p.holder === n && !isHealth(p) && (p.maturityDate || p.end); }).sort(function (a, b) { return (a.maturityDate || a.end) < (b.maturityDate || b.end) ? -1 : 1; });
+  if (end.length) {
+    app.appendChild(section('Plans ending (maturity)'));
+    app.appendChild(h('section', { class: 'block' }, end.map(function (p) { return h('div', { class: 'paid', style: 'grid-template-columns:minmax(0,1fr) auto' }, h('span', { text: p.name }), h('b', { text: fd(p.maturityDate || p.end) })); })));
+  }
+}
+function copyText(t, msg) {
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(msg); }).catch(function () {
+    var a = h('textarea', { style: 'position:fixed;opacity:0' }); a.value = t; document.body.appendChild(a); a.select();
+    try { toast(document.execCommand('copy') ? msg : 'Could not copy.'); } catch (e) { toast('Could not copy.'); } a.remove();
+  });
+}
+function ecard(p) {
+  var phone = p.helpline || p.agentPhone;
+  return h('div', { class: 'ecard' },
+    h('b', { text: p.name }), h('small', { text: p.insurer || p.category || '' }),
+    h('div', { class: 'no' }, p.policyNo ? sens(p.policyNo) : 'Number not saved'),
+    h('div', { class: 'two' }, h('span', null, h('small', { text: 'Members' }), who(p)), h('span', null, h('small', { text: 'Cover' }), p.sumAssured ? money(p.sumAssured) : 'Not saved')),
+    h('div', { class: 'acts', style: 'margin-top:14px' },
+      p.policyNo ? h('button', { class: 'btn sm', text: 'Copy number', onclick: function () { copyText(p.policyNo, 'Policy number copied'); } }) : null,
+      phone ? h('a', { class: 'btn sm', href: 'tel:' + phone.replace(/[^\d+]/g, ''), text: p.helpline ? 'Call insurer' : 'Call agent' }) : null,
+      h('button', { class: 'btn sm', text: 'What is covered', onclick: function () { openPolicy(p.id, 'Covered'); } })));
+}
+
+/* ---------- emergency cards ---------- */
+function cardNode(n) {
+  var sec = h('section', null, h('h2', { text: 'Emergency insurance card: ' + n }));
+  var list = mine(n).filter(active);
+  if (!list.filter(isHealth).length) sec.appendChild(h('p', null, h('b', { text: 'No health policy saved for ' + first(n) + '.' })));
+  list.sort(function (a, b) { return (isHealth(b) ? 1 : 0) - (isHealth(a) ? 1 : 0); }).forEach(function (p) {
+    var L = [['Policy number', p.policyNo || 'Not saved'], ['Insurer', p.insurer || p.category || 'Not saved'], ['Cover', p.sumAssured ? rs(p.sumAssured) : 'Not saved'], ['Members', people(p).join(', ')]];
+    if (p.helpline) L.push(['Insurer helpline', p.helpline]);
+    if (p.agentPhone) L.push(['Agent', (p.agentName ? p.agentName + ' ' : '') + p.agentPhone]);
+    if (!isHealth(p)) L.push(['Nominee', p.nominee || 'Not saved']);
+    var dl = h('dl', { class: 'kv' }); L.forEach(function (x) { dl.appendChild(h('dt', { text: x[0] })); dl.appendChild(h('dd', { text: x[1] })); });
+    sec.appendChild(h('div', { style: 'border-top:1px solid #ccc;padding-top:8px' }, h('p', { style: 'margin:0 0 6px' }, h('b', { text: p.name + ' (' + (SHORT[p.type] || p.type) + ')' })), dl));
+  });
+  return sec;
+}
+function printCards(names) {
+  var box = clear(document.getElementById('print')); names.forEach(function (n) { box.appendChild(cardNode(n)); });
+  document.body.classList.remove('hide'); document.getElementById('hideBtn').textContent = 'Hide numbers';
+  window.print();
+}
+function cardPage(names) {
+  var box = h('div'); names.forEach(function (n) { box.appendChild(cardNode(n)); });
+  return '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emergency insurance card</title><style>body{font:14px/1.45 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}h2{font-size:18px}section{break-inside:avoid;margin-bottom:24px}dl{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:0 0 10px}dt{color:#555}dd{margin:0;overflow-wrap:anywhere}</style>' + box.innerHTML;
+}
+function cardSheet(n) {
+  openSheet(function (b) {
+    b.appendChild(h('div', { class: 'sh-head' }, h('h3', { text: 'Emergency card' }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet })));
+    b.appendChild(h('div', { class: 'acts', style: 'margin-bottom:8px' },
+      h('button', { class: 'btn pri sm', text: 'Print', onclick: function () { printCards([n]); } }),
+      h('button', { class: 'btn sm', text: 'Download', onclick: function () { saveFile('emergency-card-' + first(n) + '.html', new Blob([cardPage([n])], { type: 'text/html' })); } })));
+    b.appendChild(h('div', { class: 'sheetnote', text: 'If Print does nothing here, tap Download, open the file and print it from there.' }));
+    b.appendChild(h('div', { class: 'sens' }, cardNode(n)));
+  });
+}
+
+function allReceipts() { var r = []; S.policies.forEach(function (p) { (p.receipts || []).forEach(function (x) { r.push({ p: p, r: x }); }); }); r.sort(function (a, b) { return a.r.date < b.r.date ? 1 : -1; }); return r; }
+function vReceipts() {
+  var rs_ = allReceipts(), fys = []; rs_.forEach(function (x) { var f = fyOf(x.r.date); if (fys.indexOf(f) < 0) fys.push(f); }); if (fys.indexOf(CUR_FY) < 0) fys.unshift(CUR_FY);
+  var sel = h('select', { class: 'btn' }, h('option', { value: '', text: 'All years' })); fys.forEach(function (f) { sel.appendChild(h('option', { value: f, text: 'FY ' + f })); });
+  sel.value = CUR_FY;
+  app.appendChild(section('Receipts and tax'));
+  var top = h('div', { style: 'margin-bottom:12px' }, h('div', { class: 'acts' }, sel, h('button', { class: 'btn', text: 'Tax summary (80C / 80D)', onclick: function () { taxSheet(sel.value || CUR_FY); } }), h('button', { class: 'btn pri', text: '+ Add receipt', onclick: function () { receiptForm(null); } })));
+  app.appendChild(top); var panel = h('div', { class: 'panel' }); app.appendChild(panel);
+  function draw() {
+    clear(panel); var rows = rs_.filter(function (x) { return !sel.value || fyOf(x.r.date) === sel.value; }), tot = 0; rows.forEach(function (x) { tot += Number(x.r.amount) || 0; });
+    panel.appendChild(h('h2', null, document.createTextNode(rows.length + ' receipt' + (rows.length === 1 ? '' : 's')), h('span', null, document.createTextNode('Total '), sens(rs(tot) || '₹0'))));
+    if (!rows.length) { panel.appendChild(h('div', { class: 'empty', text: 'No receipts for this period. Tap “+ Add receipt”, or “Mark paid” on a premium above.' })); return; }
+    var t = h('table', { class: 'rows' }, h('thead', null, h('tr', null, ['Date', 'Policy', 'Amount', 'Paid by', 'Receipt', ''].map(function (x) { return h('th', { text: x }); }))));
+    var tb = h('tbody'); rows.forEach(function (x) {
+      tb.appendChild(h('tr', null, h('td', { text: fd(x.r.date) }), h('td', { class: 'main', text: x.p.name }), h('td', null, sens(rs(x.r.amount))), h('td', { 'data-l': 'Paid by' }, val(x.r.mode, 'How it was paid was not noted. Tap Edit to add it.')),
+        h('td', { 'data-l': 'File' }, x.r.fileId ? h('a', { href: '/_blob/' + x.r.fileId, target: '_blank', rel: 'noopener', text: 'Open' }) : dash('No receipt file attached yet. Tap Edit to attach one.')),
+        h('td', { class: 'end acts' }, h('button', { class: 'btn sm', text: 'Edit', onclick: function () { receiptForm(x); } }), canUndo(x.p, x.r) ? h('button', { class: 'btn sm', text: 'Undo paid', onclick: function () { undoPaid(x.p, x.r); } }) : null)));
+    });
+    t.appendChild(tb); panel.appendChild(h('div', { class: 'tw' }, t));
+  }
+  sel.onchange = draw; draw();
+}
+function receiptForm(x, preset, done) {
+  openSheet(function (b) {
+    var r = x ? x.r : { id: uid('r'), date: iso(TODAY), amount: preset ? preset.premium : null, mode: '', fileId: '', note: '' };
+    var pid = x ? x.p.id : (preset ? preset.id : S.policies[0] && S.policies[0].id);
+    var fp = field('Policy', 'select', (pol(pid) || {}).name, { options: S.policies.map(function (p) { return p.name + ' · ' + p.holder; }) });
+    fp.inp.innerHTML = ''; S.policies.forEach(function (p) { var o = h('option', { value: p.id, text: p.name + ' · ' + p.holder }); if (p.id === pid) o.selected = true; fp.inp.appendChild(o); }); fp.get = function () { return fp.inp.value; };
+    var fd_ = field('Date paid', 'date', r.date), fa = field('Amount (₹)', 'number', r.amount), fm = field('Paid by', 'select', r.mode || 'UPI', { options: ['UPI', 'Card', 'Net banking', 'Auto-debit', 'Cash / cheque', 'Agent', 'Other'] });
+    var ff = h('input', { type: 'url', class: 'btn', style: 'font-weight:400;width:100%', placeholder: 'https://drive.google.com/…' });
+    b.appendChild(h('div', { class: 'sh-head' }, h('h3', { text: x ? 'Edit receipt' : 'Add receipt' }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet })));
+    var fm_ = h('div', { class: 'f' }, fp.node, fd_.node, fa.node, fm.node, h('div', { class: 'full' }, h('label', { text: 'Receipt link (Google Drive)' }), ff, r.fileId ? h('div', { class: 'sub' }, h('a', { href: '/_blob/' + r.fileId, target: '_blank', rel: 'noopener', text: 'Current file' })) : null));
+    b.appendChild(fm_);
+    var acts = h('div', { style: 'display:flex;gap:8px;margin-top:14px;justify-content:space-between;flex-wrap:wrap' });
+    acts.appendChild(x ? h('button', { class: 'btn bad', text: 'Delete', onclick: function () { if (!confirm('Delete this receipt?' + (canUndo(x.p, r) && r.prevDue !== r.newDue ? ' The next due date goes back to ' + fd(r.prevDue) + '.' : ''))) return; commit('Receipt deleted', function () { revertPayment(x.p, r); }); closeSheet(); } }) : h('span'));
+    acts.appendChild(h('button', { class: 'btn pri', text: 'Save receipt', onclick: function () {
+      if (!fd_.get() || !(fa.get() > 0)) { toast('Please fill the date and amount.'); return; }
+      if (fd_.get() > iso(TODAY)) { toast('The paid date cannot be in the future.'); return; }
+      function fin(fileId) {
+        var before = JSON.stringify(S), tp = pol(fp.get());
+        commit(null, function () {
+          if (x && x.p !== tp) { revertPayment(x.p, r); delete r.prevDue; delete r.newDue; }
+          else if (x) x.p.receipts = x.p.receipts.filter(function (q) { return q.id !== r.id; });
+          r.date = fd_.get(); r.amount = fa.get(); r.mode = fm.get(); if (fileId) r.fileId = fileId; tp.receipts = tp.receipts || []; tp.receipts.push(r);
+          (tp.history || []).forEach(function (e) { if (e.rid === r.id) e.date = r.date; });
+          if (done) done(tp, r);
+        }); closeSheet();
+        toast(done ? 'Recorded as paid. Next due ' + (fd(tp.nextDue) || 'not set') : 'Receipt saved', before);
+      }
+      var link = ff.value.trim(); if (link && !isLink(link)) { toast('The link should start with https://'); return; } fin(link || null);
+    } }));
+    b.appendChild(acts);
+  });
+}
+function canUndo(p, r) { return r.prevDue !== undefined && (p.nextDue || null) === r.newDue; }
+function revertPayment(p, r) {
+  if (canUndo(p, r)) p.nextDue = r.prevDue;
+  p.receipts = p.receipts.filter(function (q) { return q.id !== r.id; });
+  p.history = (p.history || []).filter(function (e) { return e.rid !== r.id; });
+}
+function undoPaid(p, r) {
+  commit('Payment removed. Next due is ' + (r.prevDue ? fd(r.prevDue) : 'not set') + ' again', function () { revertPayment(p, r); });
+}
+function markPaid(id) {
+  receiptForm(null, pol(id), function (p, r) {
+    r.prevDue = p.nextDue || null;
+    if (p.nextDue && periods(p)) { var g = 0; do { p.nextDue = addPeriod(p.nextDue, p); g++; } while (days(p.nextDue) < 0 && g < 40); }
+    r.newDue = p.nextDue || null;
+    p.history = p.history || []; p.history.push({ date: r.date, rid: r.id, text: 'Premium marked paid. Next due ' + (fd(p.nextDue) || 'not set') });
+  });
+}
+function taxSheet(fy) {
+  openSheet(function (b) {
+    var t80c = 0, t80d = 0, rows = [];
+    S.policies.forEach(function (p) { (p.receipts || []).forEach(function (r) { if (fyOf(r.date) !== fy) return; var tx = p.tax || ''; var s = /80D/.test(tx) ? '80D' : /80C/.test(tx) ? '80C' : '—'; if (s === '80C') t80c += Number(r.amount) || 0; if (s === '80D') t80d += Number(r.amount) || 0; rows.push([fd(r.date), p.name, p.holder, r.amount, s]); }); });
+    b.appendChild(h('div', { class: 'sh-head' }, h('h3', { text: 'Tax summary · FY ' + fy }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet })));
+    b.appendChild(h('div', { class: 'kpis' }, h('div', { class: 'kpi' }, h('span', { text: 'Section 80C premiums' }), h('b', null, sens(rs(t80c) || '₹0'))), h('div', { class: 'kpi' }, h('span', { text: 'Section 80D premiums' }), h('b', null, sens(rs(t80d) || '₹0')))));
+    b.appendChild(h('div', { class: 'sheetnote', text: 'Based on the tax note saved on each policy and the receipts you added. Check limits and eligibility with your tax adviser or the policy certificate.' }));
+    b.appendChild(h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn pri', text: 'Download as CSV', disabled: rows.length ? null : 'disabled', onclick: function () { var csv = 'Date,Policy,Holder,Amount,Section\n' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'); saveFile('premium-receipts-FY' + fy + '.csv', new Blob([csv], { type: 'text/csv' })); } })));
+  });
+}
+
+function vCover() {
+  var m = allPeople(), inc = S.settings.income, mult = S.settings.multiple || 10;
+  var fi = h('input', { type: 'number', inputmode: 'numeric', class: 'btn', style: 'font-weight:400;width:170px', placeholder: 'Yearly income ₹' }); fi.value = inc || '';
+  var fm = h('select', { class: 'btn' }, [10, 15].map(function (x) { var o = h('option', { value: x, text: x + ' × income' }); if (x === mult) o.selected = true; return o; }));
+  var life = 0; S.policies.forEach(function (p) { if (active(p) && !isHealth(p)) life += Number(p.sumAssured) || 0; });
+  var p1 = h('div', { class: 'panel' }, h('h2', { text: 'Life cover check' }), h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px' }, fi, fm, h('button', { class: 'btn', text: 'Update', onclick: function () { commit(null, function () { S.settings.income = fi.value ? Number(fi.value) : null; S.settings.multiple = Number(fm.value); }); } })));
+  if (inc) { var need = inc * mult, pct = Math.min(100, Math.round(life / need * 100)); p1.appendChild(h('div', { class: 'bars' }, h('div', { class: 'br', style: 'grid-template-columns:100px 1fr 120px' }, h('span', { text: 'On file' }), h('div', { class: 'bar' }, h('i', { style: 'width:' + pct + '%' })), h('span', { class: 'sens', text: sh(life) + ' of ' + sh(need) })))); p1.appendChild(h('div', { class: life >= need ? 'pill good' : 'pill warn', text: life >= need ? 'Meets the rule of thumb' : 'Short by about ' + sh(need - life) })); }
+  else p1.appendChild(h('div', { class: 'empty', text: 'Enter your yearly income to compare cover with a rule of thumb (10 to 15 times income).' }));
+  p1.appendChild(h('div', { class: 'sheetnote', text: 'A rule of thumb to help you notice gaps. It is not financial advice. Savings plans such as LIC endowment count their sum assured here too.' }));
+  app.appendChild(p1);
+  var p2 = h('div', { class: 'panel' }, h('h2', { text: 'Cover per person' })), t = h('table', { class: 'rows' }, h('thead', null, h('tr', null, ['Person', 'Life cover', 'Health cover', 'Alerts'].map(function (x) { return h('th', { text: x }); })))), tb = h('tbody');
+  function amount(count, total, missing, none) {
+    if (!count) return dash(none);
+    if (!total) return dash('There is a policy, but its cover amount is not saved. Open the policy, tap Edit and add it.');
+    return [sens(sh(total)), missing ? h('div', { class: 'sub', text: missing + ' more without an amount' }) : null];
+  }
+  m.forEach(function (n) {
+    var l = 0, hl = 0, hp = 0, lp = 0, lm = 0, hm = 0, flags = [];
+    S.policies.forEach(function (p) { if (!active(p)) return; if (!isHealth(p) && p.holder === n) { lp++; l += Number(p.sumAssured) || 0; if (!p.sumAssured) lm++; } if (isHealth(p) && people(p).indexOf(n) >= 0) { hp++; hl += Number(p.sumAssured) || 0; if (!p.sumAssured) hm++; } });
+    if (!hp) flags.push(['bad', 'No health policy']); if (!lp) flags.push(['warn', 'No life policy']);
+    S.policies.forEach(function (p) { if (people(p).indexOf(n) >= 0 && !p.nominee && !isHealth(p) && active(p) && flags.length < 4 && !flags.some(function (f) { return f[1] === 'Nominee missing'; })) flags.push(['warn', 'Nominee missing']); });
+    tb.appendChild(h('tr', null, h('td', { class: 'main', text: n }), h('td', { 'data-l': 'Life' }, amount(lp, l, lm, 'No life policy for this person.')), h('td', { 'data-l': 'Health' }, amount(hp, hl, hm, 'No health policy found for this person.'), hl > 0 ? h('div', { class: 'sub', text: 'Shared covers show the full amount' }) : null), h('td', { class: 'end' }, h('div', { class: 'chips' }, flags.length ? flags.map(function (f) { return h('span', { class: 'pill ' + f[0], text: f[1] }); }) : h('span', { class: 'pill good', text: 'Looks fine' })))));
+  });
+  t.appendChild(tb); p2.appendChild(h('div', { class: 'tw' }, t)); app.appendChild(p2);
+}
+
+var STAGES = ['Filed', 'Documents sent', 'Approved', 'Settled'];
+function vClaims() {
+  app.appendChild(h('h2', { style: 'margin-bottom:12px', text: 'Who is in hospital?' }));
+  app.appendChild(h('div', { class: 'wr', style: 'margin-bottom:12px' }, allPeople().map(function (n) { return h('button', { class: 'btn' + (n === patient ? ' on' : ''), 'aria-pressed': String(n === patient), text: first(n), onclick: function () { patient = patient === n ? null : n; render(); } }); })));
+  if (patient && allPeople().indexOf(patient) >= 0) {
+    var hl = mine(patient).filter(function (p) { return active(p) && isHealth(p); });
+    if (!hl.length) app.appendChild(h('div', { class: 'alert bad' }, h('b', { text: first(patient) + ' has no health policy saved. ' }), 'Ask about an employer or government scheme, and keep every bill.'));
+    else {
+      app.appendChild(h('section', { class: 'block' }, ['Show the policy number at the hospital insurance desk', 'Ask the desk to start a cashless request', 'Call the insurer or your agent', 'Keep every bill and report'].map(function (t, i) { return h('div', { class: 'li' }, h('b', { text: (i + 1) + '.' }), h('span', { text: t })); })));
+      app.appendChild(h('div', { class: 'grid', style: 'margin-bottom:16px' }, hl.map(ecard)));
+    }
+  }
+  app.appendChild(section('Your claims', h('button', { class: 'btn pri', text: '+ New claim', disabled: S.policies.length ? null : 'disabled', onclick: function () { claimForm(null); } })));
+  if (!S.claims.length) app.appendChild(h('div', { class: 'empty', style: 'background:var(--surface)', text: 'No claims yet. When you file one, add it here so you can follow every step.' }));
+  S.claims.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (c) {
+    var p = pol(c.policyId) || { name: 'Deleted policy' }, si = STAGES.indexOf(c.stage), idle = -days(c.updated || c.date);
+    var box = h('div', { class: 'panel' }, h('h2', null, document.createTextNode(p.name), h('span', { class: 'pill ' + (c.stage === 'Rejected' ? 'bad' : c.stage === 'Settled' ? 'good' : 'warn'), text: c.stage })));
+    box.appendChild(h('div', { class: 'sub' }, document.createTextNode((c.member || '') + ' · ' + (c.reason || 'Reason not noted') + ' · filed ' + fd(c.date) + (c.claimNo ? ' · No. ' + c.claimNo : '') + (c.hospital ? ' · ' + c.hospital : ''))));
+    var st = h('div', { class: 'steps' }); STAGES.forEach(function (s, i) { st.appendChild(h('button', { class: i === si ? 'on' : i < si ? 'done' : '', text: s, onclick: function () { commit(null, function () { c.stage = s; c.updated = iso(TODAY); }); } })); }); box.appendChild(st);
+    box.appendChild(h('div', null, document.createTextNode('Claimed '), sens(rs(c.claimed) || '–'), document.createTextNode(' · Settled '), sens(c.settled ? rs(c.settled) : '–')));
+    if (c.stage !== 'Settled' && c.stage !== 'Rejected' && idle >= 15) box.appendChild(h('div', { class: 'alert warn', style: 'margin:8px 0 0' }, h('span', { text: 'No update for ' + idle + ' days. Time to follow up with the insurer.' })));
+    box.appendChild(h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { class: 'btn sm', text: 'Edit', onclick: function () { claimForm(c); } }), h('button', { class: 'btn sm', text: 'Mark rejected', onclick: function () { commit(null, function () { c.stage = 'Rejected'; c.updated = iso(TODAY); }); } })));
+    app.appendChild(box);
+  });
+  allNumbers();
+}
+function claimForm(c) {
+  openSheet(function (b) {
+    var n = !c; c = c || { id: uid('c'), policyId: S.policies[0] && S.policies[0].id, member: '', reason: '', date: iso(TODAY), claimNo: '', hospital: '', claimed: null, settled: null, stage: 'Filed', updated: iso(TODAY) };
+    var fp = field('Policy', 'select', '', { options: [] }); S.policies.forEach(function (p) { var o = h('option', { value: p.id, text: p.name + ' · ' + p.holder }); if (p.id === c.policyId) o.selected = true; fp.inp.appendChild(o); });
+    var F = { member: field('For which person', 'text', c.member), reason: field('Reason', 'text', c.reason), date: field('Date filed', 'date', c.date), claimNo: field('Claim number', 'text', c.claimNo), hospital: field('Hospital / place', 'text', c.hospital), claimed: field('Amount claimed (₹)', 'number', c.claimed), settled: field('Amount settled (₹)', 'number', c.settled), stage: field('Stage', 'select', c.stage, { options: STAGES.concat(['Rejected']) }) };
+    b.appendChild(h('div', { class: 'sh-head' }, h('h3', { text: n ? 'New claim' : 'Edit claim' }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet })));
+    var f = h('div', { class: 'f' }, h('div', { class: 'full' }, h('label', { text: 'Policy' }), fp.inp)); Object.keys(F).forEach(function (k) { f.appendChild(F[k].node); }); b.appendChild(f);
+    b.appendChild(h('div', { style: 'display:flex;gap:8px;justify-content:space-between;margin-top:14px' }, n ? h('span') : h('button', { class: 'btn bad', text: 'Delete', onclick: function () { if (!confirm('Delete this claim?')) return; commit('Claim deleted', function () { S.claims = S.claims.filter(function (x) { return x.id !== c.id; }); }); closeSheet(); } }),
+      h('button', { class: 'btn pri', text: 'Save claim', onclick: function () { commit('Claim saved', function () { c.policyId = fp.inp.value; Object.keys(F).forEach(function (k) { c[k] = F[k].get(); }); c.updated = iso(TODAY); if (n) S.claims.push(c); }); closeSheet(); } })));
+  });
+}
+
+function addDoc(p) {
+  openSheet(function (b) {
+    var ft = field('Name of the file', 'text', '', { ph: 'e.g. Policy document, Health card' }), fl = field('Google Drive link', 'url', '', { ph: 'https://drive.google.com/…' });
+    b.appendChild(h('div', { class: 'sh-head' }, h('h3', { text: 'Add a file to ' + p.name }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet })));
+    b.appendChild(h('div', { class: 'f' }, ft.node, h('div', { class: 'full' }, fl.node)));
+    b.appendChild(h('div', { style: 'margin-top:14px;text-align:right' }, h('button', { class: 'btn pri', text: 'Save', onclick: function () {
+      var link = String(fl.get() || '').trim(); if (!isLink(link)) { toast('Please paste a link that starts with https://'); return; }
+      commit('File added', function () { p.docs = p.docs || []; p.docs.push({ title: ft.get() || 'File', file: ft.get() || 'File', id: link }); }); closeSheet();
+    } })));
+  });
+}
+
+function emergencyText() {
+  var L = ['FAMILY INSURANCE SUMMARY (' + fd(iso(TODAY)) + ')', ''];
+  allPeople().forEach(function (m) { L.push(m.toUpperCase()); S.policies.forEach(function (p) { if (people(p).indexOf(m) < 0) return; L.push(' - ' + p.name + ' (' + p.type + '), no. ' + (p.policyNo || 'not on file') + ', insurer ' + (p.insurer || p.category) + (p.helpline ? ', helpline ' + p.helpline : '') + (p.nominee ? ', nominee ' + p.nominee : '') + (p.agentPhone ? ', agent ' + (p.agentName || '') + ' ' + p.agentPhone : '')); }); L.push(''); });
+  return L.join('\n');
+}
+function allNumbers() {
+  if (!S.policies.length) return;
+  app.appendChild(section('All policy numbers'));
+  app.appendChild(h('div', { class: 'acts', style: 'margin-bottom:8px' },
+    h('button', { class: 'btn', text: 'Copy as text', onclick: function () { copyText(emergencyText(), 'Copied. Paste into WhatsApp or a note.'); } }),
+    h('button', { class: 'btn', text: 'Print all cards', onclick: function () { printCards(allPeople()); } }),
+    h('button', { class: 'btn', text: 'Download all cards', onclick: function () { saveFile('emergency-cards.html', new Blob([cardPage(allPeople())], { type: 'text/html' })); } })));
+  app.appendChild(h('div', { class: 'sub', style: 'margin-bottom:8px', text: 'These show policy numbers. Share them only with people you trust.' }));
+  var box = h('section', { class: 'block' });
+  allPeople().forEach(function (m) {
+    var tb = h('tbody');
+    mine(m).forEach(function (p) {
+      tb.appendChild(h('tr', null, h('td', { class: 'main' }, h('a', { href: '#', text: p.name, onclick: function (e) { e.preventDefault(); openPolicy(p.id); } })),
+        h('td', { 'data-l': 'Number' }, p.policyNo ? sens(p.policyNo) : dash('Policy number not on file. Open the policy and tap Edit to add it.')),
+        h('td', { 'data-l': 'Helpline' }, p.helpline ? h('a', { href: 'tel:' + p.helpline.replace(/[^\d+]/g, ''), text: p.helpline }) : dash('Insurer helpline not added yet. Open the policy, tap Edit and add it.')),
+        h('td', { 'data-l': 'Nominee' }, val(p.nominee, 'Nominee not recorded yet.')),
+        h('td', { 'data-l': 'Agent' }, p.agentPhone ? h('a', { href: 'tel:' + p.agentPhone, text: (p.agentName ? p.agentName + ' · ' : '') + p.agentPhone }) : dash('No agent phone saved.'))));
+    });
+    box.appendChild(h('details', null, h('summary', { text: m }), h('table', { class: 'rows' }, h('thead', null, h('tr', null, ['Policy', 'Number', 'Insurer helpline', 'Nominee', 'Agent'].map(function (x) { return h('th', { text: x }); }))), tb)));
+  });
+  app.appendChild(box);
+}
+
+/* ---------- policy sheet ---------- */
+var SKIP = ['Still needed', 'How this plan works (general information from the internet)'];
+function openPolicy(id, startTab) {
+  var p = pol(id); if (!p) return; var cur = startTab || 'Overview';
+  openSheet(function (b) {
+    function draw() {
+      clear(b);
+      b.appendChild(h('div', { class: 'sh-head' }, h('div', null, h('h3', { text: p.name }), h('div', { class: 'sub', text: p.type + ' · ' + (p.insurer || p.category || '') + ' · ' + people(p).join(', ') }), p.policyNo ? h('div', { class: 'acts', style: 'align-items:center;margin-top:6px' }, h('span', null, 'Policy no. ', h('b', null, sens(p.policyNo))), h('button', { class: 'btn sm', text: 'Copy', onclick: function () { copyText(p.policyNo, 'Policy number copied'); } })) : null), h('div', { style: 'display:flex;gap:6px' }, h('button', { class: 'btn sm', text: 'Edit', onclick: function () { policyForm(p); } }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet }))));
+      var st = h('div', { class: 'stabs' }); ['Overview', 'Covered', 'Not covered', 'How to claim', 'Premium', 'Documents', 'History'].forEach(function (t) { st.appendChild(h('button', { class: 'stab' + (t === cur ? ' on' : ''), text: t, onclick: function () { cur = t; draw(); } })); }); b.appendChild(st);
+      var body = h('div'); b.appendChild(body);
+      if (cur === 'Overview') {
+        var n = needs(p); if (n.length) body.appendChild(h('div', { class: 'alert warn' }, h('div', null, h('b', { text: 'Still to fill in: ' }), document.createTextNode(n.join(' · ')))));
+        var kv = h('dl', { class: 'kv' });
+        [['Status', p.status], ['Policy number', p.policyNo ? sens(p.policyNo) : null, 'Policy number is not on file yet.'], ['Sum assured', p.sumAssured ? sens(rs(p.sumAssured)) : null, 'Sum assured is not on file yet.'], ['Covered', p.insured || people(p).join(', ')], ['Started', fd(p.start) || null, 'Start date is not on file.'], ['Ends / matures', fd(p.end) || null, 'End date is not on file.'], ['Next due', p.nextDue ? fd(p.nextDue) + (p.dueLabel ? ' · ' + p.dueLabel : '') : null, 'No due date saved. Tap Edit to add one.'], ['Bought through', p.agent || null, 'Where this policy was bought is not recorded.'], ['Tax benefit', p.tax || null, 'No tax note saved.'], ['Notes', p.notes || null, 'No notes.']].forEach(function (x) { kv.appendChild(h('dt', { text: x[0] })); kv.appendChild(h('dd', null, x[1] && typeof x[1] === 'object' ? x[1] : (x[1] ? document.createTextNode(String(x[1])) : dash(x[2])))); });
+        body.appendChild(kv);
+        var ag = h('div', { class: 'panel', style: 'margin-top:4px' }, h('h2', { text: 'Agent and servicing' }));
+        ag.appendChild(h('dl', { class: 'kv' }, h('dt', { text: 'Name' }), h('dd', null, val(p.agentName, 'Agent name not added. Tap Edit.')), h('dt', { text: 'Phone' }), h('dd', null, p.agentPhone ? h('a', { href: 'tel:' + p.agentPhone, text: p.agentPhone }) : dash('No agent phone saved.')), h('dt', { text: 'Details' }), h('dd', null, val(p.agent, 'No agent details saved.')), h('dt', { text: 'Insurer helpline' }), h('dd', null, p.helpline ? h('a', { href: 'tel:' + p.helpline.replace(/[^\d+]/g, ''), text: p.helpline }) : dash('Helpline not added yet. Tap Edit.'))));
+        body.appendChild(ag);
+        body.appendChild(h('dl', { class: 'kv' }, h('dt', { text: 'Nominee' }), h('dd', null, val(p.nominee, 'Nominee not recorded. Check the policy schedule and tap Edit to add it.')), h('dt', { text: 'Covered people' }), h('dd', { text: people(p).join(', ') }), h('dt', { text: 'Registered contact' }), h('dd', null, val(p.mobile ? p.mobile + (p.email ? ' · ' + p.email : '') : '', 'No contact details saved.'))));
+            }
+      if (cur === 'Premium') {
+        var pr = h('div', { class: 'kpis' }, h('div', { class: 'kpi' }, h('span', { text: 'Premium' }), h('b', null, sens(rs(p.premium) || '–')), h('small', { text: (p.frequency || '') + (p.premiumNote ? ' · ' + p.premiumNote : '') })), h('div', { class: 'kpi' }, h('span', { text: 'Per year' }), h('b', null, sens(rs(yearly(p)) || '–')), h('small', { text: 'Counted in your yearly total' })), h('div', { class: 'kpi' }, h('span', { text: 'Next due' }), h('b', { text: fd(p.nextDue) || '–' }), h('small', null, duePill(p))));
+        body.appendChild(pr);
+        body.appendChild(h('div', { style: 'display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap' }, h('button', { class: 'btn pri sm', text: 'Mark paid', onclick: function () { closeSheet(); markPaid(p.id); } }), h('button', { class: 'btn sm', text: '+ Add old receipt', onclick: function () { closeSheet(); receiptForm(null, p); } })));
+        var rr = (p.receipts || []).slice().sort(function (a, c) { return a.date < c.date ? 1 : -1; });
+        if (!rr.length) body.appendChild(h('div', { class: 'empty', text: 'No receipts yet for this policy.' }));
+        rr.forEach(function (r) { body.appendChild(h('div', { style: 'display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap' }, h('span', null, document.createTextNode(fd(r.date) + ' · '), sens(rs(r.amount)), document.createTextNode(r.mode ? ' · ' + r.mode : '')), r.fileId ? h('a', { href: '/_blob/' + r.fileId, target: '_blank', rel: 'noopener', text: 'Receipt' }) : h('span', { class: 'muted' }, dash('No receipt file attached.')))); });
+      }
+      if (cur === 'Documents') {
+        if (!(p.docs || []).length) body.appendChild(h('div', { class: 'empty', text: 'No files yet.' }));
+        (p.docs || []).forEach(function (d) { body.appendChild(h('div', { style: 'display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap' }, h('span', { text: d.title }), h('span', null, h('a', { href: '/_blob/' + d.id, target: '_blank', rel: 'noopener', text: 'Open' }), document.createTextNode('  '), h('a', { href: '#', text: 'Remove', onclick: function (e) { e.preventDefault(); if (!confirm('Remove this file from the policy?')) return; commit('File removed', function () { p.docs = p.docs.filter(function (x) { return x.id !== d.id; }); }); draw(); } })))); });
+        body.appendChild(h('div', { style: 'margin-top:10px' }, h('button', { class: 'btn sm', text: '+ Add file', onclick: function () { closeSheet(); addDoc(p); } })));
+      }
+      if (cur === 'Covered' || cur === 'Not covered' || cur === 'How to claim') {
+        var f = p.features || {}, not = /not (pay|incl|cover)/i, claim = /claim|help/i;
+        var keys = Object.keys(f).filter(function (k) {
+          if (SKIP.indexOf(k) >= 0 || !f[k] || !f[k].length) return false;
+          return cur === 'Not covered' ? not.test(k) : cur === 'How to claim' ? claim.test(k) && !not.test(k) : !not.test(k) && !claim.test(k);
+        });
+        keys.forEach(function (k) {
+          body.appendChild(h('h2', { style: 'margin:8px 0', text: k }));
+          f[k].forEach(function (x) { body.appendChild(h('div', { class: 'li ' + (cur === 'Not covered' ? 'no' : 'ok') }, ic(cur === 'Not covered' ? 'x' : 'check'), h('span', { text: x }))); });
+        });
+        if (!keys.length) body.appendChild(h('div', { class: 'empty', text: cur === 'Not covered' ? 'What is not covered is not saved yet. Check the policy document.' : cur === 'How to claim' ? 'Claim steps are not saved. Call the insurer or your agent.' : 'No plan details saved yet.' }));
+        var phone = p.helpline || p.agentPhone;
+        if (cur === 'How to claim' && phone) body.appendChild(h('div', { style: 'margin-top:12px' }, h('a', { class: 'btn pri', href: 'tel:' + phone.replace(/[^\d+]/g, ''), text: 'Call ' + phone })));
+        if (cur === 'Covered') body.appendChild(h('dl', { class: 'kv', style: 'margin-top:12px' }, h('dt', { text: 'Maturity date' }), h('dd', null, val(fd(p.maturityDate), 'No maturity date saved (health and term plans often have none).')), h('dt', { text: 'Expected maturity amount' }), h('dd', null, p.maturityAmount ? sens(rs(p.maturityAmount)) : dash('Amount is not on file. Check the policy statement or ask the insurer, then tap Edit.'))));
+      }
+      if (cur === 'History') {
+        var hs = (p.history || []).slice().sort(function (a, c) { return a.date < c.date ? -1 : 1; });
+        if (!hs.length) body.appendChild(h('div', { class: 'empty', text: 'No history saved.' }));
+        var tl = h('div', { class: 'tl' }); hs.forEach(function (x) { var d = days(x.date); tl.appendChild(h('div', { class: 'tli' }, h('div', { class: 'd', text: fd(x.date) + (d > 0 ? ' · upcoming' : '') }), h('div', { text: x.text }))); }); body.appendChild(tl);
+      }
+    }
+    draw();
+  });
+}
+
+function policyForm(p) {
+  var isNew = !p; p = p || { id: uid('p'), name: '', type: 'Health', status: 'Active', frequency: 'Yearly', members: [], receipts: [], docs: [], history: [], features: {}, nominee: '', maturityAmount: null };
+  openSheet(function (b) {
+    var T = ['Health', 'Term', 'LIC', 'Investment plan', 'Motor', 'Home', 'Travel', 'Other'];
+    var F = {
+      name: field('Policy name', 'text', p.name, { full: true }), type: field('Type', 'select', p.type, { options: T.indexOf(p.type) < 0 ? T.concat([p.type]) : T }), status: field('Status', 'select', p.status, { options: ['Active', 'Lapsed', 'Paid-up', 'Matured', 'Surrendered'] }),
+      insurer: field('Insurer', 'text', p.insurer), holder: field('Policy holder', 'text', p.holder), members: field('Covered people (comma separated)', 'text', (p.members || []).join(', '), { full: true }),
+      policyNo: field('Policy number', 'text', p.policyNo), sumAssured: field('Sum assured (₹)', 'number', p.sumAssured), premium: field('Premium (₹)', 'number', p.premium), frequency: field('How often', 'select', p.frequency, { options: ['Yearly', 'Half-yearly', 'Quarterly', 'Monthly', 'Single'] }),
+      nextDue: field('Next due date', 'date', p.nextDue), start: field('Start date', 'date', p.start), end: field('End / maturity date', 'date', p.end), maturityAmount: field('Expected maturity amount (₹)', 'number', p.maturityAmount),
+      payMode: field('Usually paid by', 'text', p.payMode, { ph: 'UPI, auto-debit…' }), nominee: field('Nominee', 'text', p.nominee), helpline: field('Insurer helpline', 'text', p.helpline),
+      agentName: field('Agent name', 'text', p.agentName), agentPhone: field('Agent phone', 'text', p.agentPhone), agent: field('Bought through / agent details', 'textarea', p.agent, { full: true }), tax: field('Tax note (80C / 80D)', 'text', p.tax, { full: true }), notes: field('Notes', 'textarea', p.notes, { full: true })
+    };
+    b.appendChild(h('div', { class: 'sh-head' }, h('h3', { text: isNew ? 'Add policy' : 'Edit policy' }), h('button', { class: 'btn sm', text: 'Close', onclick: closeSheet })));
+    var f = h('div', { class: 'f' }); Object.keys(F).forEach(function (k) { f.appendChild(F[k].node); }); b.appendChild(f);
+    b.appendChild(h('div', { style: 'display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap' }, isNew ? h('span') : h('button', { class: 'btn bad', text: 'Delete policy', onclick: function () { if (!confirm('Delete “' + p.name + '” and its receipts? You can undo for a few seconds.')) return; commit('Policy deleted', function () { S.policies = S.policies.filter(function (x) { return x.id !== p.id; }); S.claims = S.claims.filter(function (c) { return c.policyId !== p.id; }); }); closeSheet(); } }),
+      h('button', { class: 'btn pri', text: 'Save', onclick: function () {
+        if (!F.name.get()) { toast('Please enter a policy name.'); return; }
+        commit(isNew ? 'Policy added' : 'Changes saved', function () {
+          Object.keys(F).forEach(function (k) { var v = F[k].get(); if (k === 'members') p.members = v ? v.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : []; else p[k] = v === '' ? (k === 'sumAssured' || k === 'premium' ? null : '') : v; });
+          if (!p.category) p.category = p.insurer || p.type; if (isNew) S.policies.push(p);
+        }); closeSheet();
+      } })));
+  });
+}
+
+document.getElementById('addBtn').onclick = function () { policyForm(null); };
+document.getElementById('hideBtn').onclick = function () { var on = document.body.classList.toggle('hide'); this.textContent = on ? 'Show numbers' : 'Hide numbers'; };
+window.addEventListener('hashchange', function () { var t = tab, n = person; route(); if (t !== tab || n !== person) render(); });
+render();
+})();
+</script>
+</body>
+</html>
