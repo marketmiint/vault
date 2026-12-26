@@ -6,15 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family Insurance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-:root{--bg:#f4f6f8;--surface:#fff;--ink:#121b26;--muted:#566373;--line:#e2e7ed;--soft:#e6f0fb;--brand:#0f5cad;--head:#0c2d52;--good:#17663f;--good-soft:#e1f2e8;--warn:#885600;--warn-soft:#fdf0d5;--bad:#b3261e;--bad-soft:#fbe5e3;color-scheme:light}
+:root{--bg:#eef1f8;--surface:#fff;--ink:#172046;--muted:#5d6587;--line:#d9deee;--soft:#e3e7fb;--brand:#3346c4;--head:#172046;--good:#17663f;--good-soft:#e1f2e8;--warn:#885600;--warn-soft:#fdf0d5;--bad:#b3261e;--bad-soft:#fbe5e3;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--brand)}
 button{cursor:pointer}
-h1,h2,h3{font-weight:600;margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;margin:0}
 b,strong,th{font-weight:600}
 .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 96px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -35,13 +36,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .tab{flex:1;max-width:140px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);padding:4px;min-height:48px;border-radius:10px}
 .tab.on{color:var(--brand);font-weight:600}
 .brand{display:none}
-@media(min-width:900px){
- body{padding-left:232px}
- .wrap{padding:24px 32px 48px}
- .tabs{top:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:4px;background:var(--head);border:0;padding:20px 12px}
- .brand{display:block;color:#fff;font-weight:600;font-size:18px;margin:0 8px 16px}
- .tab{flex:none;max-width:none;flex-direction:row;gap:12px;font-size:15px;color:#fff;padding:8px 12px;min-height:44px}
- .tab.on{color:#fff;background:rgba(255,255,255,.16)}
+@media screen and (min-width:900px){
+ .tabs{position:static;background:none;border:0;justify-content:flex-start;align-items:center;gap:6px;max-width:1040px;margin:0 auto;padding:20px 32px 0}
+ .brand{display:block;font-weight:800;font-size:17px;margin-right:18px}
+ .tab{flex:none;max-width:none;flex-direction:row;font-size:14px;padding:6px 10px;min-height:40px}
+ .tab svg{display:none}
+ .tab.on{font-weight:800}
+ .wrap{padding:20px 32px 48px}
 }
 .panel,.block{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;min-width:0}
 .panel h2,.block h2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -156,6 +157,64 @@ input.btn{font-weight:400;cursor:text;justify-content:flex-start}
 .ptable{margin-bottom:16px}
 @media(max-width:560px){@media screen{.rows thead{display:none}.rows,.rows tbody{display:block}.rows tr{display:flex;flex-wrap:wrap;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}.rows td{border:0;padding:0;overflow-wrap:anywhere}.rows td[data-l]:before{content:attr(data-l) ' ';color:var(--muted)}.rows td.main{flex-basis:100%;font-weight:600}.rows td.end{flex-basis:100%;padding-top:4px}}}
 .block>.due:first-child,.block>details:first-child{border-top:0;padding-top:0}
+/* overview: family cover map */
+.lead{margin:2px 0;color:var(--muted);font-size:14px}
+.lead:empty{display:none}
+.menu{position:relative;border:0;padding:0}
+.menu summary{list-style:none;font-weight:400;min-height:40px}
+.menu summary::-webkit-details-marker{display:none}
+.menu .list{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:160px;box-shadow:0 8px 24px rgba(23,32,70,.16)}
+.menu .list .btn{border:0;justify-content:flex-start}
+.map{display:grid;grid-template-rows:auto auto auto;grid-auto-flow:column;grid-template-columns:max-content;grid-auto-columns:minmax(132px,1fr);gap:8px;overflow-x:auto;padding:2px;margin-bottom:16px}
+.pc,.labels{display:contents}
+.ph{border:0;background:none;text-align:left;padding:4px 4px 6px;font-weight:800;font-size:16px;align-self:end;overflow-wrap:anywhere}
+.ph small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.lb{display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:14px;padding-right:8px}
+.lb span{font-weight:500;font-size:13px;color:var(--muted)}
+.cell{border:2px solid transparent;border-radius:14px;background:var(--surface);padding:14px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;gap:8px;min-width:0}
+.cell:hover{border-color:var(--brand)}
+.cell b{font-size:24px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.cell>span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.cell em{display:none;font-style:normal;font-weight:800;font-size:12px}
+.cell.shared{background:var(--soft)}
+.cell.gap{background:none;border:2px dashed #b9a06c}
+.cell.gap b{color:var(--warn);font-size:18px}
+.tot{display:flex;flex-wrap:wrap;gap:16px 40px;background:var(--ink);color:#fff;border-radius:14px;padding:18px 22px}
+.tot>div>span{display:block;font-size:12px;opacity:.75}
+.tot b{font-size:24px;font-weight:800}
+.home{display:flex;flex-direction:column}
+.rail{order:-1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px}
+.rail h2{font-size:18px}.rail h3{font-size:14px;margin-top:4px}
+.pay{border:1px solid var(--line);border-radius:14px;padding:16px}
+.pay.bad{border-color:var(--bad);background:#fdf0ee}
+.pay .t{display:block;font-size:12px;font-weight:800;color:var(--warn)}
+.pay.bad .t{color:var(--bad)}
+.pay b{display:block;font-size:22px;font-weight:800}
+.pay .link{border:0;background:none;padding:0;text-align:left;font-size:13px;color:var(--muted);text-decoration:underline}
+.pay .btn{width:100%;margin-top:10px}
+.later{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;font-size:13px;text-align:left;min-height:40px}
+.later strong{white-space:nowrap}
+.welcome{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 20px;text-align:center}
+.welcome p{color:var(--muted);max-width:420px;margin:8px auto 16px}
+.welcome .acts{justify-content:center}
+@media(max-width:700px){
+ .map{display:flex;flex-direction:column;overflow:visible}
+ .labels{display:none}
+ .pc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+ .ph{grid-column:1/-1}
+ .cell{min-height:112px;padding:12px}.cell b{font-size:20px}.cell em{display:block}
+ .tot{display:grid;grid-template-columns:1fr 1fr}
+}
+@media screen and (min-width:1100px){
+ body.has-rail{padding-right:340px}
+ .rail{position:fixed;top:0;right:0;bottom:0;width:340px;margin:0;border-width:0 0 0 1px;border-radius:0;padding:28px 24px;overflow:auto;z-index:10}
+ .rail>*{flex:none}
+ .rail .acts{margin-top:auto;gap:6px;flex-wrap:nowrap}
+ .rail .acts .btn{padding:8px 10px;white-space:nowrap}
+ .tot .dash{color:inherit}
+ .rail .menu .list{top:auto;bottom:calc(100% + 6px)}
+ .rail{overflow:visible auto}
+}
 #print{display:none}
 @media print{body{background:#fff;padding:0}.tabs,.wrap,#overlay,.toast{display:none!important}#print{display:block;padding:12px;font-size:13px}#print h2{font-size:18px;margin:12px 0 8px}#print section{break-inside:avoid}}
 #gate{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#gate div{max-width:340px}#gate p{color:var(--muted)}
@@ -165,7 +224,7 @@ input.btn{font-weight:400;cursor:text;justify-content:flex-start}
 <nav class="tabs" id="tabs" aria-label="Main menu"></nav>
 <div class="wrap">
   <div class="top">
-    <div><h1 id="title">Overview</h1><div class="sub"><span id="upd"></span><span id="status"></span></div></div>
+    <div><h1 id="title">Overview</h1><p class="lead" id="lead"></p><div class="sub"><span id="upd"></span><span id="status"></span></div></div>
     <div class="acts">
       <button class="btn" id="hideBtn" title="Blur amounts and policy numbers when someone is nearby">Hide numbers</button>
       <button class="btn pri" id="addBtn">+ Add policy</button>
@@ -184,7 +243,8 @@ input.btn{font-weight:400;cursor:text;justify-content:flex-start}
 (function () {
 'use strict';
 var S = JSON.parse(document.getElementById('state').textContent);
-var app = document.getElementById('app'), overlay = document.getElementById('overlay');
+var app = document.getElementById('app'), overlay = document.getElementById('overlay'), acts_ = document.querySelector('.acts');
+var wide = window.matchMedia('(min-width:1100px)');
 var artifactNS = null, assetsNS = null, dlNS = null, dirty = false, saveTimer = null, lastSnap = null, toastTimer = null;
 var TABS = [['home', 'Overview', 'home'], ['policies', 'Policies', 'shield'], ['payments', 'Payments', 'bell'], ['family', 'Family', 'users'], ['claims', 'Claims', 'sos']];
 var OLD = { receipts: 'payments', cover: 'family', docs: 'policies', emergency: 'claims' };
@@ -310,7 +370,7 @@ auth.onAuthStateChanged(function (u) {
     var next = null;
     if (snap.exists) { try { next = JSON.parse(snap.data().json); } catch (e) { } if (!next || !Array.isArray(next.policies)) { gate('Your saved data could not be read. Nothing was changed.'); return; } }
     docRef = ref;
-    if (first) { first = false; if (next) S = next; gate(''); render(); setStatus(next ? 'Synced with your account' : 'Signed in as ' + u.email + '. No data yet: press Restore and choose your starting file.'); return; }
+    if (first) { first = false; if (next) S = next; gate(''); render(); setStatus(next ? 'Synced with your account' : 'Signed in as ' + u.email + '. No data yet: open More, press Restore and choose your starting file.'); return; }
     if (next && JSON.stringify(next) !== JSON.stringify(S)) { S = next; closeSheet(); render(); toast('Updated from another device'); }
   }, function (e) { gate('Could not load (' + (e.code || 'error') + '). Check your internet and reload.'); });
 });
@@ -343,9 +403,15 @@ function restore(file) {
   var acts = document.querySelector('.acts'), add = document.getElementById('addBtn');
   var pick = h('input', { type: 'file', accept: '.json,application/json', id: 'restorePick' }); pick.style.display = 'none';
   pick.onchange = function () { if (pick.files[0]) restore(pick.files[0]); pick.value = ''; };
-  acts.insertBefore(h('button', { class: 'btn', text: 'Backup', title: 'Download a copy of all your data', onclick: backup }), add);
-  acts.insertBefore(h('button', { class: 'btn', text: 'Restore', title: 'Load a backup file', onclick: function () { pick.click(); } }), add);
-  acts.appendChild(h('button', { class: 'btn', text: 'Sign out', onclick: function () { auth.signOut().then(function () { location.reload(); }); } }));
+  var menu = h('details', { class: 'menu' }, h('summary', { class: 'btn', text: 'More ▾', title: 'Backup, restore and sign out' }));
+  function item(text, title, run) { return h('button', { class: 'btn', text: text, title: title, onclick: function () { menu.open = false; run(); } }); }
+  menu.appendChild(h('div', { class: 'list' },
+    item('Backup', 'Download a copy of all your data', backup),
+    item('Restore', 'Load a backup file', function () { pick.click(); }),
+    item('Sign out', 'Sign out on this device', function () { auth.signOut().then(function () { location.reload(); }); })));
+  acts.appendChild(menu);
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
   acts.appendChild(pick);
 })();
 function saveFile(name, blob) {
@@ -380,6 +446,10 @@ function render() {
   TABS.forEach(function (t) { tb.appendChild(h('button', { class: 'tab' + (t[0] === tab ? ' on' : ''), 'aria-current': t[0] === tab ? 'page' : null, onclick: function () { go(t[0]); } }, ic(t[2]), h('span', { text: t[1] }))); });
   if (person && allPeople().indexOf(person) < 0) person = null;
   document.getElementById('title').textContent = person || TABS.filter(function (t) { return t[0] === tab; })[0][1];
+  acts_.querySelector('details').open = false;
+  document.querySelector('.top').appendChild(acts_);
+  document.body.classList.remove('has-rail');
+  document.getElementById('lead').textContent = '';
   clear(app);
   ({ home: vHome, policies: vPolicies, payments: vPayments, family: vFamily, claims: vClaims })[tab]();
 }
@@ -520,22 +590,67 @@ function people_() {
 
 /* ---------- overview ---------- */
 function vHome() {
-  if (!S.policies.length) { app.appendChild(h('div', { class: 'empty', text: 'No policies yet. Tap “+ Add policy” to add the first one.' })); return; }
-  var f = facts(), due = dueList().filter(function (x) { return x.d <= 30; }), late = due.filter(function (x) { return x.d < 0; }).length;
-  app.appendChild(h('div', { class: 'tiles' },
-    tile('Life cover', money(f.life), 'Life and savings policies', 'shield'),
-    tile('Health cover', money(f.health), 'Health policies', 'heart'),
-    tile('Premium a year', money(f.outgo), 'One-time premiums spread out', 'card'),
-    tile('Due now', sens(rs(total(due)) || '₹0'), due.length ? due.length + ' premiums' + (late ? ', ' + late + ' overdue' : '') : 'Next 30 days', 'bell')));
-  app.appendChild(section('Family members'));
-  app.appendChild(people_());
-  app.appendChild(section('Quick services'));
-  app.appendChild(h('div', { class: 'quick' }, [['payments', 'Pay premium', 'card'], ['policies', 'Policy details', 'file'], ['claims', 'Claim help', 'sos'], ['family', 'Who is covered', 'users']].map(function (q) { return h('button', { class: 'btn', onclick: function () { go(q[0]); } }, ic(q[2]), h('span', { text: q[1] })); })));
-  app.appendChild(section('Action needed'));
-  var box = h('section', { class: 'block' });
-  due.forEach(function (x) { box.appendChild(dueRow(x)); });
-  if (!due.length) box.appendChild(h('div', { class: 'empty', text: 'Nothing is due in the next 30 days.' }));
-  app.appendChild(box);
+  document.getElementById('title').textContent = 'Who is covered';
+  if (!S.policies.length) {
+    app.appendChild(h('div', { class: 'welcome' }, h('h2', { text: 'No policies yet' }), h('p', { text: 'Add your first policy to see who is covered and what to pay. If you have a backup file, restore it instead.' }),
+      h('div', { class: 'acts' }, h('button', { class: 'btn pri', text: 'Add your first policy', onclick: function () { policyForm(null); } }), h('button', { class: 'btn', text: 'Restore a backup', onclick: function () { document.getElementById('restorePick').click(); } }))));
+    return;
+  }
+  var f = facts(), names = allPeople(), noLife = 0, noHealth = 0;
+  var labels = h('div', { class: 'labels' }, h('div'), h('div', { class: 'lb' }, 'Health', h('span', { text: 'if admitted' })), h('div', { class: 'lb' }, 'Life', h('span', { text: 'for the family' })));
+  var map = h('div', { class: 'map' }, labels);
+  names.forEach(function (n) {
+    var health = coverCell(n, true), life = coverCell(n, false);
+    if (health.gap) noHealth++; if (life.gap) noLife++;
+    map.appendChild(h('div', { class: 'pc' }, h('button', { class: 'ph', onclick: function () { go('family', n); } }, n, h('small', { text: countText(mine(n)) })), health.node, life.node));
+  });
+  function lack(k, what) { return (k === 1 ? '1 person has' : k + ' people have') + ' no ' + what + ' cover.'; }
+  document.getElementById('lead').textContent = [noHealth ? lack(noHealth, 'health') : '', noLife ? lack(noLife, 'life') : ''].filter(Boolean).join(' ') || (names.length ? 'Everyone has health and life cover.' : 'Add who is covered to your policies to see them here.');
+  function stat(label, value) { return h('div', null, h('span', { text: label }), h('b', null, value)); }
+  function total(v, health) {
+    var unsaved = !v && f.act.some(function (p) { return isHealth(p) === health && !p.sumAssured; });
+    return unsaved ? dash('No ' + (health ? 'health' : 'life') + ' cover amount is saved yet. Open the policy, tap Edit and add it.') : money(v);
+  }
+  var rail = payRail();
+  app.appendChild(h('div', { class: 'home' },
+    h('div', null, map, h('div', { class: 'tot' }, stat('Life cover', total(f.life, false)), stat('Health cover', total(f.health, true)), stat('Premium a year', money(f.outgo)), stat('Active policies', String(f.act.length)))),
+    rail));
+  document.body.classList.add('has-rail');
+  if (wide.matches) rail.appendChild(acts_);
+}
+function coverCell(n, health) {
+  var all = mine(n).filter(function (p) { return health ? isHealth(p) : !isHealth(p) && p.holder === n; }), on = all.filter(active), kind = health ? 'health' : 'life';
+  var tag = h('em', { text: health ? 'Health' : 'Life' });
+  if (!on.length) {
+    var other = all.filter(function (p) { return !gone(p); })[0];
+    var why = other ? other.name + ' is ' + String(other.status).toLowerCase() : all.some(function (p) { return !neverIssued(p); }) ? 'Old policy has lapsed' : health ? 'No health policy saved' : 'No policy in own name';
+    return { gap: true, node: h('button', { class: 'cell gap', onclick: function () { if (all.length === 1) openPolicy(all[0].id); else go('family', n); } }, tag, h('b', { text: 'No ' + kind + ' cover' }), h('span', { text: why })) };
+  }
+  var t = sum(on), shared = health && on.some(function (p) { return people(p).length > 1; }), missing = on.filter(function (p) { return !p.sumAssured; }).length;
+  var caption = on.map(function (p) { return p.name; }).join(' and ') + (shared ? ', shared' : '') + (t && missing ? ' (' + missing + ' without an amount)' : '');
+  return { gap: false, node: h('button', { class: 'cell' + (shared ? ' shared' : ''), onclick: function () { if (on.length === 1) openPolicy(on[0].id); else go('family', n); } }, tag,
+    h('b', null, t ? money(t) : h('span', { class: 'dash', title: 'There is a policy, but its cover amount is not saved. Tap to open it, then Edit and add it.', text: 'Not saved' })),
+    h('span', { text: caption })) };
+}
+function payRail() {
+  var list = dueList(), soon = list.filter(function (x) { return x.d <= 30; }), later = list.filter(function (x) { return x.d > 30 && x.d <= 365; });
+  var undated = S.policies.filter(function (p) { return active(p) && !p.nextDue; }).length;
+  function amount(p) { return p.premium ? sens(rs(p.premium)) : dash('Premium is not on file. Open the policy and tap Edit to add it.'); }
+  function short(s) { var d = pd(s); return d.getDate() + ' ' + MON[d.getMonth()]; }
+  var rail = h('aside', { class: 'rail', 'aria-label': 'Premiums to pay' }, h('h2', { text: 'To pay' }));
+  soon.forEach(function (x) {
+    var p = x.p, w = when(x.d);
+    rail.appendChild(h('div', { class: 'pay' + (w.c === 'bad' ? ' bad' : '') },
+      h('span', { class: 't', text: w.t + ', ' + short(p.nextDue) }), h('b', null, amount(p)),
+      h('button', { class: 'link', text: p.name + ', ' + who(p), title: 'Open this policy', onclick: function () { openPolicy(p.id); } }),
+      h('button', { class: 'btn' + (x.d < 0 ? ' pri' : ''), text: 'Mark paid', onclick: function () { markPaid(p.id); } })));
+  });
+  if (!soon.length) rail.appendChild(h('div', { class: 'empty', text: 'Nothing is due in the next 30 days.' }));
+  if (later.length) rail.appendChild(h('div', null, h('h3', { text: 'Later' }), later.map(function (x) {
+    return h('button', { class: 'later', title: 'Open this policy', onclick: function () { openPolicy(x.p.id); } }, h('span', { text: short(x.p.nextDue) + ', ' + x.p.name }), h('strong', null, amount(x.p)));
+  })));
+  if (undated) rail.appendChild(h('button', { class: 'later', onclick: function () { go('payments'); } }, h('span', { text: undated + (undated === 1 ? ' policy has' : ' policies have') + ' no due date saved' }), h('strong', { text: 'See' })));
+  return rail;
 }
 function dueRow(x) {
   var p = x.p, w = when(x.d), d = pd(p.nextDue);
@@ -984,6 +1099,7 @@ function policyForm(p) {
 
 document.getElementById('addBtn').onclick = function () { policyForm(null); };
 document.getElementById('hideBtn').onclick = function () { var on = document.body.classList.toggle('hide'); this.textContent = on ? 'Show numbers' : 'Hide numbers'; };
+wide.addEventListener('change', render);
 window.addEventListener('hashchange', function () { var t = tab, n = person; route(); if (t !== tab || n !== person) render(); });
 render();
 })();
