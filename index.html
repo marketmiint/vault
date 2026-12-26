@@ -82,6 +82,10 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 td small{display:block;color:var(--muted);font-size:12px}
 .tw{overflow-x:auto}
 .reg .row{cursor:pointer}
+.block.lapsed{border:1px solid var(--bad)}
+.block.lapsed h2{color:var(--bad)}
+.off{color:var(--muted)}
+.nc{display:block;color:var(--bad)}
 .reg .row:hover{background:var(--soft)}
 .reg .name{border:0;background:none;padding:0;text-align:left;color:var(--brand);font-weight:600}
 @media(max-width:700px){.reg .x{display:none}.reg th,.reg td{padding:10px 4px;font-size:13px}.reg .pill{white-space:normal}}
@@ -230,6 +234,9 @@ function uid(p) { return p + Math.random().toString(36).slice(2, 9); }
 function pol(id) { return S.policies.filter(function (p) { return p.id === id; })[0]; }
 function isHealth(p) { return p.type === 'Health'; }
 function active(p) { return p.status === 'Active'; }
+function neverIssued(p) { return p.status === 'Never issued' || (p.status === 'Lapsed' && /never issued/i.test(p.name || '')); }
+function gone(p) { return p.status === 'Lapsed' || neverIssued(p); }
+function goneTag(p) { return h('span', { class: 'pill ' + (neverIssued(p) ? 'gray' : 'bad'), text: neverIssued(p) ? 'Never issued' : 'Lapsed' }); }
 function periods(p) { return { Monthly: 12, Quarterly: 4, 'Half-yearly': 2, Yearly: 1 }[p.frequency] || 0; }
 function yearly(p) {
   if (!p.premium) return 0;
@@ -421,6 +428,11 @@ function when(d) {
 function head(title, extra) { return h('h2', null, document.createTextNode(title), extra || null); }
 function sum(l) { return l.reduce(function (a, p) { return a + (Number(p.sumAssured) || 0); }, 0); }
 function mine(n) { return S.policies.filter(function (p) { return people(p).indexOf(n) >= 0; }); }
+function countText(m) {
+  if (!m.length) return '0 policies';
+  var a = m.filter(active).length, never = m.filter(neverIssued).length, lapsed = m.filter(gone).length - never, other = m.length - a - never - lapsed;
+  return [[a, 'active'], [lapsed, 'lapsed'], [never, 'never issued'], [other, 'other']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ');
+}
 function about(n) {
   var m = mine(n), a = m.filter(active), life = a.filter(function (p) { return !isHealth(p) && p.holder === n; }), health = a.filter(isHealth), own = a.filter(function (p) { return p.holder === n; });
   return { m: m, life: life, health: health, year: own.reduce(function (t, p) { return t + yearly(p); }, 0),
@@ -482,19 +494,25 @@ function table(list) {
   list.forEach(function (p) {
     var n = needs(p).length;
     tb.appendChild(h('tr', { class: 'row', onclick: function () { openPolicy(p.id); } },
-      h('td', null, h('button', { class: 'name', text: p.name }), h('small', { text: (SHORT[p.type] || p.type) + (active(p) ? '' : ', ' + p.status) + (n ? ', ' + n + ' to fill in' : '') })),
+      h('td', null, h('button', { class: 'name', text: p.name }), h('small', { text: (SHORT[p.type] || p.type) + (active(p) || gone(p) ? '' : ', ' + p.status) + (n ? ', ' + n + ' to fill in' : '') })),
       h('td', { class: 'x', text: who(p) }),
-      h('td', null, p.sumAssured ? money(p.sumAssured) : dash('Sum assured is not on file yet. Open the policy and tap Edit to add it.')),
+      h('td', null, gone(p) ? [p.sumAssured ? h('s', { class: 'off' }, money(p.sumAssured)) : null, h('small', { class: 'nc', text: 'not covered' })] : p.sumAssured ? money(p.sumAssured) : dash('Sum assured is not on file yet. Open the policy and tap Edit to add it.')),
       h('td', { class: 'x' }, p.premium ? sens(rs(p.premium)) : dash('Premium is not on file. Open the policy and tap Edit to add it.'), h('small', { text: p.frequency === 'Single' ? 'one-time' : String(p.frequency || '').toLowerCase() })),
-      h('td', null, p.nextDue ? h('span', { class: 'pill ' + (!active(p) ? 'gray' : days(p.nextDue) < 0 ? 'bad' : days(p.nextDue) <= 30 ? 'warn' : 'info'), text: fd(p.nextDue) }) : dash('No due date saved. Open the policy and tap Edit to add it.'))));
+      h('td', null, gone(p) ? goneTag(p) : p.nextDue ? h('span', { class: 'pill ' + (!active(p) ? 'gray' : days(p.nextDue) < 0 ? 'bad' : days(p.nextDue) <= 30 ? 'warn' : 'info'), text: fd(p.nextDue) }) : dash('No due date saved. Open the policy and tap Edit to add it.'))));
   });
   return h('div', { class: 'tw' }, h('table', { class: 'reg' }, h('thead', null, h('tr', null, h('th', { text: 'Policy' }), h('th', { class: 'x', text: 'Who' }), h('th', { text: 'Cover' }), h('th', { class: 'x', text: 'Premium' }), h('th', { text: 'Next due' }))), tb));
+}
+function policyLists(list) {
+  var live = list.filter(function (p) { return !gone(p); }), dead = list.filter(gone), out = [];
+  if (live.length) out.push(h('section', { class: 'block' }, h('div', { class: 'sub', text: live.length + (live.length === 1 ? ' policy' : ' policies') + '. Tap one to see what it covers and its documents.' }), table(live)));
+  if (dead.length) out.push(h('section', { class: 'block lapsed' }, head('Lapsed or never issued (' + dead.length + ')', h('span', { class: 'meta', text: 'These give no cover' })), table(dead)));
+  return out;
 }
 function people_() {
   return h('div', { class: 'grid' }, allPeople().map(function (n) {
     var s = about(n), d = total(s.due), miss = s.missing.reduce(function (t, p) { return t + needs(p).length; }, 0);
     return h('button', { class: 'person', onclick: function () { go('family', n); } },
-      h('b', { text: n }), h('div', { class: 'sub', text: s.m.length + (s.m.length === 1 ? ' policy' : ' policies') }),
+      h('b', { text: n }), h('div', { class: 'sub', text: countText(s.m) }),
       h('div', { class: 'line' }, h('span', null, 'Life ', cover(s.life, 'No life policy in this person’s own name.')), h('span', null, 'Health ', cover(s.health, 'No health policy saved for this person.'))),
       h('div', { class: 'chips' }, h('span', { class: 'pill ' + (s.due.length ? 'warn' : 'good') }, s.due.length ? [sens(rs(d)), ' to pay'] : 'Nothing due now'), miss ? h('span', { class: 'pill gray', text: miss + (miss === 1 ? ' detail' : ' details') + ' missing' }) : null));
   }));
@@ -536,7 +554,7 @@ function vPolicies() {
   sel.value = pFilter;
   var q = h('input', { class: 'btn', placeholder: 'Search policy, insurer, number…', 'aria-label': 'Search policies', style: 'flex:1;min-width:200px' }); q.value = pQuery;
   app.appendChild(h('div', { class: 'acts', style: 'margin-bottom:12px' }, sel, q));
-  var box = h('section', { class: 'block' }); app.appendChild(box);
+  var box = h('div'); app.appendChild(box);
   function draw() {
     pFilter = sel.value; pQuery = q.value;
     var t = pQuery.toLowerCase(), list = S.policies.filter(function (p) {
@@ -544,8 +562,8 @@ function vPolicies() {
       return !t || (p.name + ' ' + p.insurer + ' ' + p.policyNo + ' ' + p.type).toLowerCase().indexOf(t) >= 0;
     });
     clear(box);
-    if (!list.length) box.appendChild(h('div', { class: 'empty', text: S.policies.length ? 'No policy matches. Clear the search or pick Everyone.' : 'No policies yet. Tap “+ Add policy”.' }));
-    else { box.appendChild(h('div', { class: 'sub', text: list.length + (list.length === 1 ? ' policy' : ' policies') + '. Tap one to see what it covers and its documents.' })); box.appendChild(table(list)); }
+    if (!list.length) box.appendChild(h('section', { class: 'block' }, h('div', { class: 'empty', text: S.policies.length ? 'No policy matches. Clear the search or pick Everyone.' : 'No policies yet. Tap “+ Add policy”.' })));
+    else policyLists(list).forEach(function (x) { box.appendChild(x); });
   }
   sel.onchange = draw; q.oninput = draw; draw();
 }
@@ -618,7 +636,7 @@ function vFamily() {
   vCover();
 }
 function vMember(n) {
-  var s = about(n), health = mine(n).filter(isHealth), due = s.due;
+  var s = about(n), health = mine(n).filter(function (p) { return isHealth(p) && !gone(p); }), due = s.due;
   app.appendChild(h('div', { class: 'acts', style: 'margin-bottom:12px' }, h('button', { class: 'btn', text: 'Back to family', onclick: function () { go('family'); } }), h('button', { class: 'btn pri', text: 'Emergency card', onclick: function () { cardSheet(n); } })));
   app.appendChild(h('div', { class: 'wr', style: 'margin-bottom:12px' }, allPeople().map(function (m) { return h('button', { class: 'btn sm' + (m === n ? ' on' : ''), text: first(m), onclick: function () { go('family', m); } }); })));
   app.appendChild(h('div', { class: 'tiles' },
@@ -627,8 +645,8 @@ function vMember(n) {
     tile('Premium a year', s.year ? money(s.year) : h('span', { class: 'dash', title: 'This person is not the holder of any active policy with a premium.', tabindex: '0', text: 'None' })),
     tile('Due now', due.length ? sens(rs(total(due))) : 'Nothing')));
   if (due.length) { app.appendChild(section('To pay')); var d = h('section', { class: 'block' }); due.forEach(function (x) { d.appendChild(dueRow(x)); }); app.appendChild(d); }
-  app.appendChild(section('Policies (' + s.m.length + ')'));
-  app.appendChild(h('section', { class: 'block' }, table(s.m)));
+  app.appendChild(section('Policies (' + countText(s.m) + ')'));
+  policyLists(s.m).forEach(function (x) { app.appendChild(x); });
   app.appendChild(section('Missing details'));
   var box = h('section', { class: 'block' });
   s.missing.forEach(function (p) { box.appendChild(h('details', null, h('summary', { text: p.name + ' (' + needs(p).length + ')' }), h('ul', null, needs(p).map(function (x) { return h('li', { text: x }); })), h('div', { class: 'acts' }, h('button', { class: 'btn sm', text: 'Fill in', onclick: function () { policyForm(p); } }), h('button', { class: 'btn sm', text: 'Add a file', onclick: function () { addDoc(p); } })))); });
@@ -636,7 +654,7 @@ function vMember(n) {
   app.appendChild(box);
   app.appendChild(section('Health card'));
   app.appendChild(h('div', { class: 'grid' }, health.length ? health.map(ecard) : h('div', { class: 'panel' }, h('b', { text: 'No health policy saved for ' + first(n) }))));
-  var end = s.m.filter(function (p) { return p.holder === n && !isHealth(p) && (p.maturityDate || p.end); }).sort(function (a, b) { return (a.maturityDate || a.end) < (b.maturityDate || b.end) ? -1 : 1; });
+  var end = s.m.filter(function (p) { return p.holder === n && !isHealth(p) && !gone(p) && (p.maturityDate || p.end); }).sort(function (a, b) { return (a.maturityDate || a.end) < (b.maturityDate || b.end) ? -1 : 1; });
   if (end.length) {
     app.appendChild(section('Plans ending (maturity)'));
     app.appendChild(h('section', { class: 'block' }, end.map(function (p) { return h('div', { class: 'paid', style: 'grid-template-columns:minmax(0,1fr) auto' }, h('span', { text: p.name }), h('b', { text: fd(p.maturityDate || p.end) })); })));
@@ -944,7 +962,7 @@ function policyForm(p) {
   openSheet(function (b) {
     var T = ['Health', 'Term', 'LIC', 'Investment plan', 'Motor', 'Home', 'Travel', 'Other'];
     var F = {
-      name: field('Policy name', 'text', p.name, { full: true }), type: field('Type', 'select', p.type, { options: T.indexOf(p.type) < 0 ? T.concat([p.type]) : T }), status: field('Status', 'select', p.status, { options: ['Active', 'Lapsed', 'Paid-up', 'Matured', 'Surrendered'] }),
+      name: field('Policy name', 'text', p.name, { full: true }), type: field('Type', 'select', p.type, { options: T.indexOf(p.type) < 0 ? T.concat([p.type]) : T }), status: field('Status', 'select', p.status, { options: ['Active', 'Lapsed', 'Never issued', 'Paid-up', 'Matured', 'Surrendered'] }),
       insurer: field('Insurer', 'text', p.insurer), holder: field('Policy holder', 'text', p.holder), members: field('Covered people (comma separated)', 'text', (p.members || []).join(', '), { full: true }),
       policyNo: field('Policy number', 'text', p.policyNo), sumAssured: field('Sum assured (₹)', 'number', p.sumAssured), premium: field('Premium (₹)', 'number', p.premium), frequency: field('How often', 'select', p.frequency, { options: ['Yearly', 'Half-yearly', 'Quarterly', 'Monthly', 'Single'] }),
       nextDue: field('Next due date', 'date', p.nextDue), start: field('Start date', 'date', p.start), end: field('End / maturity date', 'date', p.end), maturityAmount: field('Expected maturity amount (₹)', 'number', p.maturityAmount),
