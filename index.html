@@ -627,8 +627,8 @@ function coverCell(n, health) {
     return { gap: true, node: h('button', { class: 'cell gap', onclick: function () { if (all.length === 1) openPolicy(all[0].id); else go('family', n); } }, tag, h('b', { text: 'No ' + kind + ' cover' }), h('span', { text: why })) };
   }
   var t = sum(on), shared = health && on.some(function (p) { return people(p).length > 1; }), missing = on.filter(function (p) { return !p.sumAssured; }).length;
-  var caption = on.map(function (p) { return p.name; }).join(' and ') + (shared ? ', shared' : '') + (t && missing ? ' (' + missing + ' without an amount)' : '');
-  return { gap: false, node: h('button', { class: 'cell' + (shared ? ' shared' : ''), onclick: function () { if (on.length === 1) openPolicy(on[0].id); else go('family', n); } }, tag,
+  var names = on.map(function (p) { return p.name; }), caption = (on.length > 2 ? on.length + ' policies' : names.join(' and ')) + (shared ? ', shared' : '') + (t && missing ? ' (' + missing + ' without an amount)' : '');
+  return { gap: false, node: h('button', { class: 'cell' + (shared ? ' shared' : ''), title: on.length > 2 ? names.join(', ') : null, onclick: function () { if (on.length === 1) openPolicy(on[0].id); else go('family', n); } }, tag,
     h('b', null, t ? money(t) : h('span', { class: 'dash', title: 'There is a policy, but its cover amount is not saved. Tap to open it, then Edit and add it.', text: 'Not saved' })),
     h('span', { text: caption })) };
 }
@@ -647,7 +647,7 @@ function payRail() {
   });
   if (!soon.length) rail.appendChild(h('div', { class: 'empty', text: 'Nothing is due in the next 30 days.' }));
   if (later.length) rail.appendChild(h('div', null, h('h3', { text: 'Later' }), later.map(function (x) {
-    return h('button', { class: 'later', title: 'Open this policy', onclick: function () { openPolicy(x.p.id); } }, h('span', { text: short(x.p.nextDue) + ', ' + x.p.name }), h('strong', null, amount(x.p)));
+    return h('button', { class: 'later', title: 'Open this policy', onclick: function () { openPolicy(x.p.id); } }, h('span', { text: fd(x.p.nextDue) + ', ' + x.p.name }), h('strong', null, amount(x.p)));
   })));
   if (undated) rail.appendChild(h('button', { class: 'later', onclick: function () { go('payments'); } }, h('span', { text: undated + (undated === 1 ? ' policy has' : ' policies have') + ' no due date saved' }), h('strong', { text: 'See' })));
   return rail;
